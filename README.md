@@ -1,3 +1,13 @@
+---
+title: LeafScan AI
+emoji: 🌿
+colorFrom: green
+colorTo: green
+sdk: docker
+pinned: false
+app_port: 7860
+---
+
 # 🌿 LeafScan AI — Plant Disease Detection
 
 > **Free for every farmer. Always.**  
