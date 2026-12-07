@@ -65,14 +65,9 @@ Open **http://127.0.0.1:5000** in your browser.
 
 ## ☁️ Deploy on Render (Free)
 
-This project is ready for one-click deployment on [Render.com](https://render.com):
+Click the button below — sign in with GitHub, click **Apply**, done:
 
-1. Fork this repo
-2. Connect to Render → **New Web Service** → Select this repo
-3. Render auto-detects `render.yaml`
-4. Add environment variable:
-   - `MODEL_URL` = your Google Drive direct link to the model file
-5. Click **Deploy** — live in ~10 minutes
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Prshtt/plant-disease-detection)
 
 ---
 
