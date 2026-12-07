@@ -1,241 +1,242 @@
 <html>
 {% extends 'base.html' %}
-{% block pagetitle %}
-AI Engine
-{% endblock pagetitle %}
+{% block pagetitle %}AI Engine – LeafScan{% endblock pagetitle %}
 
 {% block body %}
-<div>
-    <div class="container">
-        <!-- For demo purpose -->
-        <div class="row mb-5 text-center text-white">
-            <div class="col-lg-10 mx-auto">
-                <h1 class="display-4" style="padding-top: 2%;font-weight: 400;color: rgb(4, 54, 4);"><b>🍀AI
-                        Engine🍀</b></h1>
-                <p class="lead" style="font-weight: 500;color: black;">Let AI Engine Will Help You To Detect Disease</p>
-            </div>
+<style>
+    .info-card {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(22,163,74,0.08);
+        padding: 1.5rem;
+        height: 100%;
+    }
+    .info-card h5 {
+        font-weight: 700;
+        color: var(--primary-deeper);
+        font-size: 1rem;
+        margin-bottom: 0.75rem;
+    }
+    .info-card p, .info-card li {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        line-height: 1.65;
+    }
+    .upload-card {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        border: 1px solid rgba(22,163,74,0.1);
+        padding: 2rem 1.5rem;
+        text-align: center;
+    }
+    .upload-card img {
+        width: 100px;
+        height: 100px;
+        object-fit: contain;
+        margin-bottom: 1.25rem;
+    }
+    .camera-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: rgba(22,163,74,0.08);
+        color: var(--primary-deeper);
+        border: 1.5px solid var(--primary-light);
+        border-radius: 50rem;
+        padding: 0.65rem 1.4rem;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+        min-height: 44px;
+    }
+    .camera-btn:hover {
+        background: rgba(22,163,74,0.15);
+    }
+    #camera-container {
+        margin-top: 1rem;
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: #000;
+    }
+    #camera-feed {
+        width: 100%;
+        max-width: 320px;
+        border-radius: var(--radius);
+        display: block;
+        margin: 0 auto;
+    }
+    #capture-btn {
+        margin-top: 0.75rem;
+        background: var(--primary-deeper);
+        color: #fff;
+        border: none;
+        border-radius: 50rem;
+        padding: 0.6rem 1.5rem;
+        font-weight: 600;
+        cursor: pointer;
+    }
+    #preview {
+        margin-top: 1rem;
+        border-radius: var(--radius);
+        max-width: 100%;
+    }
+    .submit-btn {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        color: #fff;
+        border: none;
+        border-radius: 50rem;
+        padding: 0.8rem 2.5rem;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(22,163,74,0.4);
+        transition: all 0.2s;
+        min-height: 50px;
+        width: 100%;
+        max-width: 280px;
+    }
+    .submit-btn:hover {
+        background: linear-gradient(135deg, var(--primary-dark), var(--primary-deeper));
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(22,163,74,0.5);
+    }
+</style>
+
+<!-- Page heading -->
+<div class="text-center mb-4">
+    <div class="hero-chip">🍀 AI Powered</div>
+    <h1 class="page-title" style="font-size: clamp(1.8rem, 6vw, 2.8rem);">AI Engine</h1>
+    <p class="page-subtitle mt-2">Upload a leaf photo — the AI will detect the disease instantly</p>
+</div>
+
+<div class="row g-3 mb-3">
+    <!-- Why detect -->
+    <div class="col-12 col-md-4">
+        <div class="info-card">
+            <h5><i class="bi bi-question-circle-fill me-2 text-success"></i>Why Detect Disease?</h5>
+            <p>Plant diseases affect growth and yield. Early, accurate diagnosis helps farmers act fast, save crops, and avoid wasting money on wrong treatments.</p>
         </div>
-        <!-- End -->
-        <div class="row ">
-            <div class="col mx-auto">
-                <div class="p-5 bg-white shadow rounded-lg" style="height: 95%;">
+    </div>
 
-                    <h5><b>Why is it necessary to detect disease in plant ?</b></h5>
-                    <p>Plant diseases affect the growth of their respective species. In addition, some research gaps are
-                        identified from which to obtain greater transparency for detecting diseases in plants, even
-                        before their symptoms appear clearly.
-                        diagnosis is one of the most important aspects of a plant pathologist's training. Without proper
-                        identification of the disease and the disease-causing agent, disease control measures can be a
-                        waste of time and money and can lead to further plant losses. Proper disease diagnosis is
-                        necessary.
-                    </p>
+    <!-- Upload -->
+    <div class="col-12 col-md-4">
+        <div class="upload-card">
+            <img src="https://www.pngjoy.com/pngl/250/4840262_plants-png-indoors-tropical-plant-png-hd-png.png" alt="Plant">
+
+            <form action="/submit" method="POST" enctype="multipart/form-data">
+                <input type="file" id="actual-btn" name="image" accept="image/*">
+
+                <div class="d-flex flex-column align-items-center gap-2 mb-3">
+                    <label class="upload-label" for="actual-btn">
+                        <i class="bi bi-image"></i> Choose Photo
+                    </label>
+                    <label class="camera-btn" id="camera-btn">
+                        <i class="bi bi-camera"></i> Open Camera
+                    </label>
+                    <span id="file-chosen">No file chosen</span>
                 </div>
-            </div>
-            <div class="col mx-auto">
-                <div class="p-5 bg-white shadow rounded-lg" style="height: 95%;"><img
-                        src="https://www.pngjoy.com/pngl/250/4840262_plants-png-indoors-tropical-plant-png-hd-png.png "
-                        height="300" alt="" width="200" class="d-block mx-auto mb-4 rounded-pill">
 
-                    <!-- Default bootstrap file upload-->
-
-                    <form action="/submit" method="POST" enctype="multipart/form-data">
-                        <div class="custom-file overflow-hidden mb-4">
-                            <input type="file" id="actual-btn" hidden name="image" />
-                            <label for="actual-btn">Choose File</label>
-                            <label id="camera-btn">Open Camera</label>
-
-                            </br>
-                            <span id="file-chosen">No file chosen</span>
-                        </div>
-
-                        <!-- Camera feed container (hidden initially) -->
-                        <div id="camera-container" style="display: none;">
-                            <video id="camera-feed" width="320" height="240" autoplay></video>
-                            <button type="button" id="capture-btn">Capture Photo</button>
-                        </div>
-
-                        <!-- Preview Image (will show the captured photo) -->
-                        <img id="preview" src="#" alt="Camera Photo Preview" style="display: none; max-width: 100%;" />
-
-
-                        <!-- End -->
-
-                        <h6 class="text-center mb-4 text-muted">
-                            Simply upload your plant's leaf image and then see the magic of AI.
-                        </h6>
-
-                        <!-- Custom bootstrap upload file-->
-                        <center>
-                            <a class="mx-2"><button type="submit" class="btn btn-outline-success">Submit</button></a>
-                        </center>
-                    </form>
-                    <!-- End -->
-
+                <!-- Camera -->
+                <div id="camera-container" style="display:none;">
+                    <video id="camera-feed" autoplay playsinline></video>
+                    <br>
+                    <button type="button" id="capture-btn">
+                        <i class="bi bi-camera-fill me-1"></i>Capture
+                    </button>
                 </div>
-            </div>
-            <div class="col mx-auto">
-                <div class="p-5 bg-white shadow rounded-lg" style="height: 95%;">
-                    <h5><b>Prevent Plant Disease follow below steps:</b></h5>
-                    <ol>
-                        <li>Follow Good Sanitation Practices.</li>
-                        <li>Fertilize to Keep Your Plants Healthy.</li>
-                        <li>Inspect Plants for Diseases Before You Bring Them Home.</li>
-                        <li>Allow the Soil to Warm Before Planting.</li>
-                        <li>Ensure a Healthy Vegetable Garden By Rotating Crops.</li>
-                        <li>Provide Good Air Circulation</li>
-                        <li>Remove Diseased Stems and Foliage</li>
-                    </ol>
-                    <a target="_blank" href="https://www.thespruce.com/prevent-plant-diseases-in-your-garden-2539511"
-                        class="mx-2"><button type="button" class="btn btn-outline-success">More info</button></a>
-                </div>
-            </div>
+
+                <img id="preview" src="#" alt="Preview" style="display:none; max-width:100%; border-radius:0.75rem; margin-bottom:1rem;">
+
+                <p class="text-muted" style="font-size:0.82rem; margin-bottom:1rem;">Upload your plant's leaf image and let AI do the magic ✨</p>
+
+                <center>
+                    <button type="submit" class="submit-btn">
+                        <i class="bi bi-send-fill me-2"></i>Analyse
+                    </button>
+                </center>
+            </form>
+        </div>
+    </div>
+
+    <!-- Prevention tips -->
+    <div class="col-12 col-md-4">
+        <div class="info-card">
+            <h5><i class="bi bi-shield-check-fill me-2 text-success"></i>Prevention Tips</h5>
+            <ol style="padding-left:1.2rem;">
+                <li>Follow good sanitation practices</li>
+                <li>Fertilize to keep plants healthy</li>
+                <li>Inspect plants before bringing home</li>
+                <li>Allow soil to warm before planting</li>
+                <li>Rotate crops each season</li>
+                <li>Provide good air circulation</li>
+                <li>Remove diseased stems &amp; foliage</li>
+            </ol>
+            <a target="_blank" href="https://www.thespruce.com/prevent-plant-diseases-in-your-garden-2539511"
+               class="btn btn-sm" style="background:var(--primary-light);color:var(--primary-deeper);border-radius:50rem;font-weight:600;padding:0.5rem 1.2rem;">
+                More Info <i class="bi bi-arrow-right ms-1"></i>
+            </a>
         </div>
     </div>
 </div>
 
 <script>
     const actualBtn = document.getElementById('actual-btn');
-    const captureBtn = document.getElementById('capture-btn');
-
     const fileChosen = document.getElementById('file-chosen');
+    let capturedFile = null;
 
     actualBtn.addEventListener('change', function () {
-        fileChosen.textContent = this.files[0].name
-    })
-
-
-    let capturedFile = null; // Variable to hold the captured file
+        fileChosen.textContent = this.files[0] ? this.files[0].name : 'No file chosen';
+    });
 
     document.getElementById('camera-btn').addEventListener('click', function () {
-        // Show the camera container
         document.getElementById('camera-container').style.display = 'block';
-
-        // Start the camera feed
         startCamera();
     });
 
-    // Start the camera feed using the getUserMedia API
-    function startCamera() {
-        const cameraFeed = document.getElementById('camera-feed');
-
-        // Request access to the user's camera
-        navigator.mediaDevices.getUserMedia({ video: true })
-            .then(function (stream) {
-                // Set the camera feed source to the stream
-                cameraFeed.srcObject = stream;
-            })
-            .catch(function (error) {
-                console.log('Error accessing the camera: ', error);
-            });
-    }
-
-    // Capture photo from the camera feed
-    document.getElementById('capture-btn').addEventListener('click', function () {
-        const cameraFeed = document.getElementById('camera-feed');
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
-
-        // Set canvas dimensions to match the video feed dimensions
-        canvas.width = cameraFeed.videoWidth;
-        canvas.height = cameraFeed.videoHeight;
-
-        // Draw the current frame from the video feed onto the canvas
-        ctx.drawImage(cameraFeed, 0, 0, canvas.width, canvas.height);
-
-        // Convert the canvas image to a data URL
-        const dataUrl = canvas.toDataURL('image/jpeg');
-
-        // Create a new file from the data URL
-        const imageBlob = dataURItoBlob(dataUrl);
-        capturedFile = new File([imageBlob], "camera_image.jpg", { type: 'image/jpeg' });
-
-        // Now you have a file object that you can use locally
-        document.getElementById('file-chosen').textContent = capturedFile.name;
-
-        // Show the captured image preview
-        const preview = document.getElementById('preview');
-        preview.src = dataUrl;
-        preview.style.display = 'block'; // Show the preview
-    });
-
-    // Helper function to convert data URL to Blob
-    function dataURItoBlob(dataURI) {
-        const byteString = atob(dataURI.split(',')[1]);
-        const arrayBuffer = new ArrayBuffer(byteString.length);
-        const uintArray = new Uint8Array(arrayBuffer);
-        for (let i = 0; i < byteString.length; i++) {
-            uintArray[i] = byteString.charCodeAt(i);
-        }
-        return new Blob([uintArray], { type: 'image/jpeg' });
-    }
-
-    // Set up the "Choose File" input to trigger when the image is captured
-    document.getElementById('actual-btn').addEventListener('click', function () {
-        // Use the captured image file as the input file for form submission
-        if (capturedFile) {
-            const dataTransfer = new DataTransfer(); // Create a DataTransfer object
-            dataTransfer.items.add(capturedFile); // Add the captured file to the DataTransfer object
-            document.getElementById('actual-btn').files = dataTransfer.files; // Assign the file to the input
-        }
-    });
-
-
-
-
-    // Start the camera feed
     async function startCamera() {
         const videoElement = document.getElementById('camera-feed');
         try {
-            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
             videoElement.srcObject = stream;
         } catch (err) {
-            console.error('Error accessing the camera: ', err);
+            console.error('Camera error:', err);
+            alert('Camera not accessible. Please upload a photo instead.');
         }
     }
 
-    // Capture the image from the video feed
     document.getElementById('capture-btn').addEventListener('click', function () {
         const video = document.getElementById('camera-feed');
-        const canvas = document.getElementById('canvas');
-        const context = canvas.getContext('2d');
-
-        // Set canvas size equal to video size
+        const canvas = document.createElement('canvas');
         canvas.width = video.videoWidth;
         canvas.height = video.videoHeight;
+        canvas.getContext('2d').drawImage(video, 0, 0);
 
-        // Draw the video frame onto the canvas
-        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL('image/jpeg');
+        const imageBlob = dataURItoBlob(dataUrl);
+        capturedFile = new File([imageBlob], 'camera_image.jpg', { type: 'image/jpeg' });
 
-        // Convert the image to a data URL and create a file input
-        const dataUrl = canvas.toDataURL('image/png');
-        const fileInput = document.getElementById('captured-image');
-        const file = dataUrlToFile(dataUrl, 'captured-image.png');
-
-        // Create a File object from the base64 image data
         const dataTransfer = new DataTransfer();
-        dataTransfer.items.add(file);
-        fileInput.files = dataTransfer.files;
+        dataTransfer.items.add(capturedFile);
+        actualBtn.files = dataTransfer.files;
+        fileChosen.textContent = capturedFile.name;
 
-        // Hide the camera feed and display the chosen file text
+        const preview = document.getElementById('preview');
+        preview.src = dataUrl;
+        preview.style.display = 'block';
+
         document.getElementById('camera-container').style.display = 'none';
-        document.getElementById('file-chosen').innerText = 'Image Captured';
     });
 
-    // Convert base64 image data to a file object
-    function dataUrlToFile(dataUrl, filename) {
-        const arr = dataUrl.split(',');
-        const mime = arr[0].match(/:(.*?);/)[1];
-        const bstr = atob(arr[1]);
-        const n = bstr.length;
-        const u8arr = new Uint8Array(n);
-
-        while (n--) {
-            u8arr[n] = bstr.charCodeAt(n);
-        }
-
-        return new File([u8arr], filename, { type: mime });
+    function dataURItoBlob(dataURI) {
+        const byteString = atob(dataURI.split(',')[1]);
+        const ab = new ArrayBuffer(byteString.length);
+        const ia = new Uint8Array(ab);
+        for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
+        return new Blob([ia], { type: 'image/jpeg' });
     }
-
 </script>
 
 {% endblock body %}

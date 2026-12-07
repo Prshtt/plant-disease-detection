@@ -1,43 +1,120 @@
 {% extends 'base.html' %}
-{% block pagetitle %}
-Supplement Market
-{% endblock pagetitle %}
+{% block pagetitle %}Supplements – LeafScan AI{% endblock pagetitle %}
 
 {% block body %}
 
-<br>
-<div class="row mb-5 text-center text-white">
-    <div class="col-lg-10 mx-auto">
-        <h1 class="display-4" style="padding-top: 2%;font-weight: 400;color: rgb(4, 54, 4);"><b>🛒Supplements🛒</b></h1>
-        <p class="lead" style="font-weight: 500;color: black;">Buy Supplements & Fertilizer at one place</p>
-    </div>
-</div>
-<div class="row p-3">
-    {% for index in range(0,supplement_name | length) %}
-    {% if index != 4 %}
-    <div class="col">
-        <div class=" p-5 bg-white shadow rounded-lg" style="height: 95%;">
-        <center>
-            {% if index==3 or index==5 or index==7 or index==11 or index==15 or index==18 or index==20 or
-            index==23 or
-            index==24 or index==25 or index==28 or index==38 %}
-            <h5>Fertilizer<b style="color: green;"> (Healthy):</b></h5>
-            {% else %}
-            <h5>Supplements<b style="color: red;"> (Diseased):</b></h5>
-            {% endif %}
-            <br>
-            <img src={{supplement_image[index]}} width="200" height="250">
-            <br>
-            <br>
-            <h6>For {{disease[index]}}</h6>
-            <p>{{supplement_name[index]}}</p>
+<style>
+    .market-card {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(22,163,74,0.08);
+        padding: 1.5rem 1.25rem;
+        text-align: center;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: all 0.25s;
+    }
+    .market-card:hover {
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-3px);
+    }
+    .market-card img {
+        width: 100%;
+        max-width: 160px;
+        height: 180px;
+        object-fit: contain;
+        margin-bottom: 0.75rem;
+    }
+    .market-badge {
+        display: inline-block;
+        border-radius: 50rem;
+        padding: 0.25rem 0.8rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+    .badge-diseased {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+    .badge-healthy {
+        background: var(--primary-light);
+        color: var(--primary-deeper);
+    }
+    .market-for {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-bottom: 0.4rem;
+    }
+    .market-name {
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 0.9rem;
+        flex: 1;
+    }
+    .buy-btn {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        color: #fff;
+        border: none;
+        border-radius: 50rem;
+        padding: 0.6rem 1.5rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(22,163,74,0.35);
+        transition: all 0.2s;
+        text-decoration: none;
+        display: inline-block;
+        min-height: 44px;
+    }
+    .buy-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(22,163,74,0.5);
+        color: #fff;
+    }
+    .market-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+    @media (min-width: 480px) {
+        .market-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (min-width: 768px) {
+        .market-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+</style>
 
-            <a target="_blank" href={{buy[index]}}><button type="button" class="btn btn-success"
-                    style="background-color: #05380b;">Buy Product</button></a>
-        </center>
+<div class="text-center mb-4">
+    <h1 class="page-title" style="font-size: clamp(1.8rem, 6vw, 2.8rem);">🛒 Supplements</h1>
+    <p class="page-subtitle mt-2">Buy supplements &amp; fertilizers for your crops</p>
+</div>
+
+<div class="market-grid">
+    {% for index in range(0, supplement_name | length) %}
+    {% if index != 4 %}
+    <div class="market-card">
+        {% if index==3 or index==5 or index==7 or index==11 or index==15 or index==18 or index==20 or index==23 or index==24 or index==25 or index==28 or index==38 %}
+        <span class="market-badge badge-healthy">🌱 Fertilizer · Healthy</span>
+        {% else %}
+        <span class="market-badge badge-diseased">🔴 Supplement · Diseased</span>
+        {% endif %}
+
+        <img src="{{ supplement_image[index] }}" alt="{{ supplement_name[index] }}">
+
+        <div class="market-for">For: {{ disease[index] }}</div>
+        <div class="market-name">{{ supplement_name[index] }}</div>
+
+        <a target="_blank" href="{{ buy[index] }}" class="buy-btn">
+            <i class="bi bi-cart-fill me-1"></i> Buy
+        </a>
     </div>
+    {% endif %}
+    {% endfor %}
 </div>
-{% endif %}
-{% endfor %}
-</div>
+
 {% endblock body %}

@@ -1,87 +1,157 @@
 {% extends 'base.html' %}
-{% block pagetitle %}
-{{title}}
-{% endblock pagetitle %}
+{% block pagetitle %}{{ title }} – LeafScan AI{% endblock pagetitle %}
 {% block body %}
 
-<div>
-  <div class="container">
-    <!-- For demo purpose -->
-    <div class="row mb-5 text-center text-white">
-      <div class="col-lg-10 mx-auto">
-        <h1 class="display-4" style="padding-top: 2%;font-weight: 400;color: rgb(4, 54, 4);""><b>{{title}}🍂</b></h1>
-      </div>
-    </div>
-    <center>
-    <div class=" col">
-          <div class="p-3 bg-white shadow rounded-lg" style="width: 30%;">
+<style>
+    .result-title {
+        font-size: clamp(1.6rem, 5vw, 2.4rem);
+        font-weight: 800;
+        color: var(--primary-deeper);
+        letter-spacing: -0.03em;
+    }
+    .result-img-wrap {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        max-width: 320px;
+        margin: 0 auto 1.5rem;
+    }
+    .result-img-wrap img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+    .result-card {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(22,163,74,0.08);
+        padding: 1.5rem;
+        height: 100%;
+    }
+    .result-card h5 {
+        font-weight: 700;
+        color: var(--primary-deeper);
+        font-size: 0.95rem;
+        margin-bottom: 0.75rem;
+    }
+    .result-card p {
+        font-size: 0.88rem;
+        color: var(--text-muted);
+        line-height: 1.65;
+        margin: 0;
+    }
+    .supplement-img {
+        width: 100%;
+        max-width: 220px;
+        height: auto;
+        border-radius: var(--radius);
+        margin-bottom: 0.75rem;
+    }
+    .buy-btn {
+        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        color: #fff;
+        border: none;
+        border-radius: 50rem;
+        padding: 0.7rem 1.8rem;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(22,163,74,0.4);
+        transition: all 0.2s;
+        min-height: 46px;
+        text-decoration: none;
+        display: inline-block;
+    }
+    .buy-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(22,163,74,0.5);
+        color: #fff;
+    }
+    .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: rgba(22,163,74,0.08);
+        color: var(--primary-deeper);
+        border: 1.5px solid var(--primary-light);
+        border-radius: 50rem;
+        padding: 0.6rem 1.4rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: all 0.2s;
+        margin-bottom: 1.5rem;
+    }
+    .back-btn:hover {
+        background: rgba(22,163,74,0.14);
+        color: var(--primary-deeper);
+    }
+</style>
 
-            <img src={{image_url}} width="350" height="350">
+<a href="/index" class="back-btn">
+    <i class="bi bi-arrow-left"></i> Back to AI Engine
+</a>
 
-          </div>
-      </div>
-      </center>
-      <br>
-      <div class=" row ">
-        <div class="col mx-auto">
-          <div class="p-5 bg-white shadow rounded-lg" style="height: 95%;">
-
-            <h5><b>
-                {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or
-                pred==24 or pred==25 or pred==28 or pred==38 %}
-                Tips to Grow Healthy Plants :
-                {% else %}
-                Brief Descritpion :
-                {% endif %}
-              </b></h5>
-            <p>{{desc}}
-            </p>
-          </div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col mx-auto">
-          <div class="p-5 bg-white shadow rounded-lg" style="height:95%">
-            <h5><b>
-                {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or
-                pred==24 or pred==25 or pred==28 or pred==38 %}
-                Benefits :
-                {% else %}
-                Prevent This Plant Disease By follow below steps :
-                {% endif %}
-              </b></h5>
-            <p>
-              {{prevent}}
-            </p>
-          </div>
-        </div>
-
-        {% if pred!=4 %}
-        <div class="col mx-auto"">
-        <div class=" p-5 bg-white shadow rounded-lg" style="height: 95%;">
-          <center>
-            <h5><b>
-                {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or
-                pred==24 or pred==25 or pred==28 or pred==38 %}
-                Fertilizer :
-                {% else %}
-                Supplements :
-                {% endif %}
-              </b></h5>
-            <br>
-            <img src={{simage}} width="300" height="350">
-            <br>
-            <br>
-            <h6>{{sname}}</h6>
-
-            <a target="_blank" href={{buy_link}}><button type="button" class="btn btn-success"
-                style="background-color: #05380b;">Buy Product</button></a>
-          </center>
-        </div>
-      </div>
-      {% endif %}
-
-    </div>
-  </div>
+<div class="text-center mb-3">
+    <h1 class="result-title">{{ title }} 🍂</h1>
 </div>
+
+<!-- Uploaded image -->
+<div class="result-img-wrap">
+    <img src="{{ image_url }}" alt="{{ title }}">
+</div>
+
+<!-- Cards row -->
+<div class="row g-3 mb-3">
+    <div class="col-12 col-md-{% if pred!=4 %}4{% else %}6{% endif %}">
+        <div class="result-card">
+            <h5>
+                <i class="bi bi-info-circle-fill me-2 text-success"></i>
+                {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}
+                Tips to Grow Healthy Plants
+                {% else %}
+                Brief Description
+                {% endif %}
+            </h5>
+            <p>{{ desc }}</p>
+        </div>
+    </div>
+
+    <div class="col-12 col-md-{% if pred!=4 %}4{% else %}6{% endif %}">
+        <div class="result-card">
+            <h5>
+                <i class="bi bi-shield-check-fill me-2 text-success"></i>
+                {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}
+                Benefits
+                {% else %}
+                Prevention Steps
+                {% endif %}
+            </h5>
+            <p>{{ prevent }}</p>
+        </div>
+    </div>
+
+    {% if pred != 4 %}
+    <div class="col-12 col-md-4">
+        <div class="result-card text-center">
+            <h5>
+                <i class="bi bi-bag-fill me-2 text-success"></i>
+                {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}
+                Fertilizer
+                {% else %}
+                Supplements
+                {% endif %}
+            </h5>
+            <img src="{{ simage }}" class="supplement-img" alt="{{ sname }}">
+            <div style="font-weight:600; font-size:0.9rem; color:var(--text); margin-bottom:0.75rem;">{{ sname }}</div>
+            <a target="_blank" href="{{ buy_link }}" class="buy-btn">
+                <i class="bi bi-cart-fill me-1"></i> Buy Product
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
 {% endblock body %}

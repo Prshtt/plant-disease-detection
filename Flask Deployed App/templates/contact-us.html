@@ -1,68 +1,114 @@
 {% extends 'base.html' %}
-{% block pagetitle %}
-Contact Us
-{% endblock pagetitle %}
+{% block pagetitle %}Developer – LeafScan AI{% endblock pagetitle %}
 
 {% block body %}
+<style>
+    .dev-card {
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        border: 1px solid rgba(22,163,74,0.08);
+        padding: 2rem 1.5rem;
+        text-align: center;
+        max-width: 480px;
+        margin: 0 auto;
+    }
+    .dev-avatar {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--primary), #166534);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.4rem;
+        margin: 0 auto 1.25rem;
+        box-shadow: 0 6px 20px rgba(22,163,74,0.35);
+    }
+    .dev-name {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--primary-deeper);
+        letter-spacing: -0.03em;
+    }
+    .dev-role {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        font-weight: 500;
+        margin-top: 0.25rem;
+    }
+    .dev-bio {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        line-height: 1.65;
+        margin: 1.25rem 0;
+    }
+    .ig-follow-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        color: #fff;
+        text-decoration: none;
+        border-radius: 50rem;
+        padding: 0.8rem 2rem;
+        font-weight: 700;
+        font-size: 1rem;
+        box-shadow: 0 4px 16px rgba(220,39,67,0.4);
+        transition: all 0.2s;
+        min-height: 50px;
+        width: 100%;
+        justify-content: center;
+        margin-top: 0.5rem;
+    }
+    .ig-follow-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 24px rgba(220,39,67,0.5);
+        color: #fff;
+    }
+    .ig-follow-btn:active {
+        transform: scale(0.97);
+    }
+    .farm-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: var(--primary-light);
+        color: var(--primary-deeper);
+        border-radius: 50rem;
+        padding: 0.4rem 1rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+    }
+</style>
 
-<div class="row mb-5 text-center text-white laptop">
-    <div class="col-lg-10 mx-auto">
-        <h1 class="display-4" style="padding-top: 2%;font-weight: 400;color: rgb(4, 54, 4);"><b>📞Contact-Us📞</b></h1>
-        <p class="lead" style="font-weight: 500;color: black;">For Any Queries & Suggestions Contact Us. We Are Happy To
-            Help.</p>
-    </div>
+<div class="text-center mb-4">
+    <h1 class="page-title" style="font-size: clamp(1.8rem, 6vw, 2.8rem);">👨‍💻 Developer</h1>
+    <p class="page-subtitle mt-2">The person behind LeafScan AI</p>
 </div>
 
-<div class="row p-3">
-    <div class="col">
-        <div class=" p-5 bg-white shadow rounded-lg" style="height: 95%;">
-            <center>
-                <h3>Manthan Bhikadiya</h3>
-                <p class="lead" style="font-weight: 350;">Hi, I am Manthan Bhikadiya. Currently Pursuing Bachelors in
-                    Information
-                    Technology.My Main Focus is on Machine Learning, Deep Learning and Artificial Intelligence.I am Also
-                    Interested in Blockchain and Flutter App Development.</p>
-            </center>
-            <div>
-                <h5>Social Media Handles :</h5><br>
-                <a target="_blank" href='mailto:bhikadiyamanthan@gmail.com'><img
-                        src="https://image.flaticon.com/icons/png/512/281/281769.png" height="40" width="40"></a> :
-                bhikadiyamanthan@gmail.com<br><br>
-                <a target="_blank" href='manthan-bhikadiya.medium.com'><img
-                        src="https://cdn4.iconfinder.com/data/icons/social-media-2210/24/Medium-512.png" height="44"
-                        width="44"></a> : manthan-bhikadiya<br><br>
-                <a target="_blank" href='https://github.com/manthan89-py'><img
-                        src="https://image.flaticon.com/icons/png/512/25/25231.png" height="40" width="40"></a> :
-                manthan89-py<br><br>
-                <a target="_blank" href='https://www.linkedin.com/in/manthanbhikadiya'><img
-                        src="https://image.flaticon.com/icons/png/512/174/174857.png" height="40" width="40"></a> :
-                manthanbhikadiya<br>
-            </div>
-        </div>
-    </div>
+<div class="dev-card">
+    <div class="dev-avatar">🧑‍🌾</div>
 
-    <div class="col">
-        <div class=" p-5 bg-white shadow rounded-lg" style="height: 95%;">
-            <center>
-                <h3>Krishna Baldaniya</h3>
-                <p class="lead" style="font-weight: 350;">Hi, I am Krishna Baldaniya. I am an entrepreneur, currently
-                    co-founder at KrsikX India LLP which is an Agri-Tech Startup. Pursuing bachelors in Information
-                    Technology. My main focuses on the technical side are Cloud computing and mobile App development.
-                </p>
-            </center>
-            <div>
-                <h5>Social Media Handles :</h5><br>
-                <a target="_blank" href='mailto:krishna.baldaniya93@gmail.com'><img
-                        src="https://image.flaticon.com/icons/png/512/281/281769.png" height="40" width="40"></a> :
-                krishna.baldaniya93@gmail.com<br><br>
-                <a target="_blank" href='https://www.instagram.com/krishna.baldaniya/'><img
-                        src="https://image.flaticon.com/icons/png/512/174/174855.png" height="44" width="44"></a> :
-                krishna.baldaniya<br><br>
-                <a target="_blank" href='https://www.linkedin.com/in/krishna-baldaniya-5547381a1/'><img
-                        src="https://image.flaticon.com/icons/png/512/174/174857.png" height="40" width="40"></a> :
-                krishna-baldaniya<br>
-            </div>
-        </div>
+    <div class="dev-name">Purushottam Gaikwad</div>
+    <div class="dev-role">Full-Stack Developer &amp; AI Engineer</div>
+
+    <p class="dev-bio">
+        Hi, I'm Purushottam Gaikwad — developer of LeafScan AI.
+        I built this tool to help farmers detect plant diseases quickly using AI, so they can protect their crops
+        and increase yield. This app is <strong>free for farm use</strong> 🌾.
+    </p>
+
+    <div class="farm-badge">🌾 Free for Farm Use</div>
+
+    <a href="https://www.instagram.com/Prshttm_gkwd/" target="_blank" class="ig-follow-btn">
+        <i class="bi bi-instagram" style="font-size:1.2rem;"></i>
+        Follow @Prshttm_gkwd on Instagram
+    </a>
+
+    <div class="mt-3" style="font-size:0.8rem; color:var(--text-muted);">
+        Support the project with just 1 follow 🙏
     </div>
 </div>
 
