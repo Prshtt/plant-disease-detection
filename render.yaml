@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: leafscan-ai
+    env: python
+    rootDir: Flask Deployed App
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --timeout 120 --workers 1
+    plan: free
+    envVars:
+      - key: MODEL_URL
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.10.0
