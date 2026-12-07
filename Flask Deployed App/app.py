@@ -9,7 +9,7 @@ import torch
 import pandas as pd
 
 MODEL_PATH = "plant_disease_model_1_latest.pt"
-MODEL_GDRIVE_ID = "1GWJ5HC8LxQsExmHEZWf7q89MRUquqt7U"
+MODEL_GDRIVE_ID = "1tYxhWNv8phTRFZXAxjpYSOmVn1wK9bkp"
 
 def download_model():
     model_url = os.environ.get("MODEL_URL", f"https://drive.google.com/uc?id={MODEL_GDRIVE_ID}")
