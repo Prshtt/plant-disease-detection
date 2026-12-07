@@ -215,14 +215,15 @@
 <!-- Hero -->
 <div class="hero">
     <div class="hero-eyebrow">
-        <span>🤖</span> AI-Powered · Free for Farmers
+        <span>🌾</span> Built for Farmers · Free Always
     </div>
     <h1 class="hero-title">
         Detect Plant<br>
         <span>Disease Instantly</span>
     </h1>
     <p class="hero-sub">
-        Upload a leaf photo — our AI engine diagnoses the disease in seconds and recommends the right treatment.
+        We built this for farmers — the people who wake up before sunrise, battle the weather, and feed the world.
+        Now AI is in your hands. Free. Always.
     </p>
     <div class="hero-cta">
         <a href="/index" class="btn-leaf">
@@ -328,5 +329,100 @@
         </a>
     </div>
 </div>
+
+<!-- Creator section -->
+<div class="creator-strip fade-up">
+    <div class="creator-quote">
+        "We didn't build this for the cities — we built this for the fields.<br>
+        For every farmer who carries the weight of the harvest on their shoulders.<br>
+        Technology should serve agriculture, not the other way around."
+    </div>
+    <div class="creator-sig">
+        — <strong>Purushottam Gaikwad</strong> &nbsp;·&nbsp;
+        <a href="https://www.instagram.com/Prshttm_gkwd/" target="_blank">@Prshttm_gkwd</a>
+        &nbsp;·&nbsp; Founder, LeafScan AI
+    </div>
+    <a href="/contact" class="creator-cta">
+        Meet the Developer <i class="bi bi-arrow-right ms-1"></i>
+    </a>
+</div>
+
+<style>
+    .creator-strip {
+        background: linear-gradient(135deg, var(--g1), var(--g2));
+        border-radius: var(--r-xl);
+        padding: 2.5rem 2rem;
+        margin-top: 2.5rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .creator-strip::before {
+        content: '"';
+        position: absolute;
+        top: -1rem;
+        left: 1.5rem;
+        font-size: 8rem;
+        color: rgba(74,222,128,0.08);
+        font-family: Georgia, serif;
+        line-height: 1;
+        pointer-events: none;
+    }
+
+    .creator-quote {
+        font-size: clamp(0.9rem, 2.5vw, 1.05rem);
+        color: rgba(255,255,255,0.75);
+        line-height: 1.8;
+        font-weight: 400;
+        font-style: italic;
+        max-width: 640px;
+        margin: 0 auto 1.25rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .creator-sig {
+        font-size: 0.82rem;
+        color: rgba(255,255,255,0.45);
+        font-weight: 500;
+        margin-bottom: 1.25rem;
+        position: relative;
+        z-index: 1;
+    }
+
+    .creator-sig strong { color: rgba(74,222,128,0.75); }
+
+    .creator-sig a {
+        color: rgba(74,222,128,0.6);
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    .creator-sig a:hover { color: var(--g7); }
+
+    .creator-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: rgba(255,255,255,0.1);
+        color: rgba(255,255,255,0.75);
+        border: 1px solid rgba(255,255,255,0.15);
+        border-radius: 50rem;
+        padding: 0.6rem 1.4rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s;
+        position: relative;
+        z-index: 1;
+    }
+
+    .creator-cta:hover {
+        background: rgba(255,255,255,0.18);
+        color: #fff;
+        transform: translateY(-1px);
+    }
+</style>
 
 {% endblock body %}
