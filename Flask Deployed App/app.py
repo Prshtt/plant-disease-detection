@@ -9,13 +9,11 @@ import torch
 import pandas as pd
 
 MODEL_PATH = "plant_disease_model_1_latest.pt"
+MODEL_GDRIVE_ID = "1GWJ5HC8LxQsExmHEZWf7q89MRUquqt7U"
 
 def download_model():
-    model_url = os.environ.get("MODEL_URL", "")
-    if not model_url:
-        print("WARNING: MODEL_URL env var not set. Model download skipped.")
-        return
-    print("Downloading model from Google Drive...")
+    model_url = os.environ.get("MODEL_URL", f"https://drive.google.com/uc?id={MODEL_GDRIVE_ID}")
+    print(f"Downloading model from Google Drive...")
     try:
         import gdown
         gdown.download(model_url, MODEL_PATH, quiet=False, fuzzy=True)
