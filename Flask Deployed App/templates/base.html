@@ -458,6 +458,58 @@
 
         /* ─── Selection ─── */
         ::selection { background: rgba(74,222,128,0.3); color: var(--g1); }
+
+        /* ─── Language switcher ─── */
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.85);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 50rem;
+            padding: 0.42rem 0.9rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 36px;
+            white-space: nowrap;
+        }
+        .lang-btn:hover { background: rgba(255,255,255,0.18); color: #fff; }
+
+        .lang-dropdown {
+            position: absolute;
+            top: calc(100% + 0.5rem);
+            right: 0;
+            background: rgba(5,46,22,0.97);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 1rem;
+            padding: 0.5rem;
+            min-width: 190px;
+            z-index: 2000;
+            display: none;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+        }
+        .lang-dropdown.open { display: block; }
+
+        .lang-option {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding: 0.6rem 0.85rem;
+            border-radius: 0.6rem;
+            cursor: pointer;
+            transition: background 0.15s;
+            color: rgba(255,255,255,0.75);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .lang-option:hover { background: rgba(255,255,255,0.1); color: #fff; }
+        .lang-option.active { background: rgba(22,163,74,0.25); color: #fff; font-weight: 700; }
+        .lang-option .lang-native { font-size: 0.95rem; font-weight: 700; color: #fff; min-width: 32px; }
+        .lang-wrap { position: relative; }
     </style>
 </head>
 <body>
@@ -475,18 +527,34 @@
                 </div>
             </button>
             <div class="collapse navbar-collapse" id="mainNav">
-                <ul class="navbar-nav ms-auto gap-1">
+                <ul class="navbar-nav ms-auto gap-1 align-items-lg-center">
                     <li class="nav-item">
-                        <a class="nav-link" href="/"><i class="bi bi-house-fill"></i> Home</a>
+                        <a class="nav-link" href="/"><i class="bi bi-house-fill"></i> <span data-t="nav_home">Home</span></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/index"><i class="bi bi-cpu-fill"></i> AI Engine</a>
+                        <a class="nav-link" href="/index"><i class="bi bi-cpu-fill"></i> <span data-t="nav_ai">AI Engine</span></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/market"><i class="bi bi-shop-window"></i> Supplements</a>
+                        <a class="nav-link" href="/market"><i class="bi bi-shop-window"></i> <span data-t="nav_supp">Supplements</span></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/contact"><i class="bi bi-person-circle"></i> Developer</a>
+                        <a class="nav-link" href="/contact"><i class="bi bi-person-circle"></i> <span data-t="nav_dev">Developer</span></a>
+                    </li>
+                    <li class="nav-item lang-wrap">
+                        <button class="lang-btn" id="langToggle" onclick="toggleLang(event)">
+                            🌐 <span id="currentLang">EN</span> <i class="bi bi-chevron-down" style="font-size:.65rem;"></i>
+                        </button>
+                        <div class="lang-dropdown" id="langMenu">
+                            <div class="lang-option active" onclick="setLang('en')"><span class="lang-native">A</span> English</div>
+                            <div class="lang-option" onclick="setLang('mr')"><span class="lang-native">म</span> मराठी</div>
+                            <div class="lang-option" onclick="setLang('hi')"><span class="lang-native">ह</span> हिन्दी</div>
+                            <div class="lang-option" onclick="setLang('ta')"><span class="lang-native">த</span> தமிழ்</div>
+                            <div class="lang-option" onclick="setLang('te')"><span class="lang-native">త</span> తెలుగు</div>
+                            <div class="lang-option" onclick="setLang('kn')"><span class="lang-native">ಕ</span> ಕನ್ನಡ</div>
+                            <div class="lang-option" onclick="setLang('bn')"><span class="lang-native">ব</span> বাংলা</div>
+                            <div class="lang-option" onclick="setLang('gu')"><span class="lang-native">ગ</span> ગુજરાતી</div>
+                            <div class="lang-option" onclick="setLang('pa')"><span class="lang-native">ਪ</span> ਪੰਜਾਬੀ</div>
+                        </div>
                     </li>
                 </ul>
             </div>
@@ -594,6 +662,247 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        // ── Translations ──────────────────────────────────────────────
+        const T = {
+            en: {
+                nav_home:'Home', nav_ai:'AI Engine', nav_supp:'Supplements', nav_dev:'Developer',
+                hero_chip:'Built for Farmers · Free Always',
+                hero_title1:'Detect Plant', hero_title2:'Disease Instantly',
+                hero_sub:'We built this for farmers — the people who wake up before sunrise, battle the weather, and feed the world. Now AI is in your hands. Free. Always.',
+                btn_ai:'Try AI Engine', btn_supp:'Supplements',
+                stat1:'Plant Types', stat2:'Diseases', stat3:'AI Accuracy', stat4:'For Farmers',
+                sec_plants:'Supported Plants', sec_covered:'14 Crops Covered', scan_now:'Scan Now',
+                how_title:'How It Works', how_steps:'3 Simple Steps',
+                step1t:'1. Take a Photo', step1d:'Photograph the leaf clearly. Use natural light for best results.',
+                step2t:'2. AI Analyses', step2d:'Deep learning scans and identifies the disease with high accuracy.',
+                step3t:'3. Get Treatment', step3d:'Receive description and recommended supplements to cure the disease.',
+                start_scan:'Start Scanning',
+                meet_dev:'Meet the Developer',
+                upload_title:'Scan Your Leaf', upload_sub:'Upload a photo or use camera. AI detects the disease instantly.',
+                choose_photo:'Choose Photo', open_camera:'Open Camera', analyse:'Analyse Now',
+                why_title:'Why Detect Disease?', why_text:'Plant diseases affect growth and yield. Early diagnosis helps farmers act fast and save crops.',
+                prevent_title:'Prevention Tips',
+                footer_tag1:'Built for every farmer who feeds the world. 🌾', footer_tag2:'Because every crop deserves a chance to thrive.',
+                footer_made:'Made with ❤️ by', footer_free:'Free for farm use, always.',
+                follow_deal:'🤝 You got free AI that costs thousands to build. I just need 1 follow from you. That\'s the deal. Fair? 😄',
+                ig_float_label:'Follow for free AI 🌿'
+            },
+            mr: {
+                nav_home:'मुख्यपृष्ठ', nav_ai:'AI इंजिन', nav_supp:'खते व औषधे', nav_dev:'विकसक',
+                hero_chip:'शेतकऱ्यांसाठी बनवले · नेहमी मोफत',
+                hero_title1:'वनस्पती रोग', hero_title2:'तात्काळ ओळखा',
+                hero_sub:'हे आम्ही शेतकऱ्यांसाठी बनवले आहे — जे पहाटे उठतात, निसर्गाशी झुंजतात आणि जगाला अन्न देतात. आता AI तुमच्या हातात आहे. मोफत. नेहमीच.',
+                btn_ai:'AI इंजिन वापरा', btn_supp:'औषधे पहा',
+                stat1:'वनस्पती प्रकार', stat2:'रोग', stat3:'AI अचूकता', stat4:'शेतकऱ्यांसाठी',
+                sec_plants:'समर्थित वनस्पती', sec_covered:'१४ पिके समाविष्ट', scan_now:'स्कॅन करा',
+                how_title:'हे कसे काम करते', how_steps:'३ सोपे टप्पे',
+                step1t:'१. फोटो काढा', step1d:'पानाचा स्पष्ट फोटो काढा. नैसर्गिक प्रकाशात सर्वोत्तम परिणाम मिळतो.',
+                step2t:'२. AI विश्लेषण', step2d:'डीप लर्निंग प्रतिमा स्कॅन करते आणि रोग उच्च अचूकतेने ओळखते.',
+                step3t:'३. उपचार मिळवा', step3d:'वर्णन आणि शिफारस केलेली औषधे मिळवा.',
+                start_scan:'स्कॅन सुरू करा',
+                meet_dev:'विकसकाला भेटा',
+                upload_title:'पान स्कॅन करा', upload_sub:'फोटो अपलोड करा किंवा कॅमेरा वापरा. AI रोग तात्काळ ओळखेल.',
+                choose_photo:'फोटो निवडा', open_camera:'कॅमेरा उघडा', analyse:'आता विश्लेषण करा',
+                why_title:'रोग ओळखणे का आवश्यक?', why_text:'वनस्पती रोग वाढ आणि उत्पन्नावर परिणाम करतात. लवकर निदान शेतकऱ्यांना वेळेवर कारवाई करण्यास मदत करते.',
+                prevent_title:'प्रतिबंधाचे उपाय',
+                footer_tag1:'जगाला अन्न देणाऱ्या प्रत्येक शेतकऱ्यासाठी बनवले. 🌾', footer_tag2:'कारण प्रत्येक पिकाला फुलण्याची संधी मिळावी.',
+                footer_made:'❤️ ने बनवले', footer_free:'शेतीसाठी नेहमी मोफत.',
+                follow_deal:'🤝 हजारो रुपये किमतीचे AI तुम्हाला मोफत दिले. मला फक्त १ फॉलो हवे. हा करार योग्य आहे ना? 😄',
+                ig_float_label:'मोफत AI साठी फॉलो करा 🌿'
+            },
+            hi: {
+                nav_home:'होम', nav_ai:'AI इंजन', nav_supp:'सप्लीमेंट्स', nav_dev:'डेवलपर',
+                hero_chip:'किसानों के लिए बना · हमेशा मुफ़्त',
+                hero_title1:'पौधों की बीमारी', hero_title2:'तुरंत पहचानें',
+                hero_sub:'हमने यह किसानों के लिए बनाया है — जो भोर से पहले उठते हैं, मौसम से लड़ते हैं और दुनिया का पेट भरते हैं। अब AI आपके हाथ में है। मुफ़्त। हमेशा।',
+                btn_ai:'AI इंजन आज़माएं', btn_supp:'सप्लीमेंट्स',
+                stat1:'पौधों के प्रकार', stat2:'बीमारियाँ', stat3:'AI सटीकता', stat4:'किसानों के लिए',
+                sec_plants:'समर्थित पौधे', sec_covered:'१४ फसलें शामिल', scan_now:'स्कैन करें',
+                how_title:'यह कैसे काम करता है', how_steps:'३ आसान चरण',
+                step1t:'१. फोटो लें', step1d:'पत्ती का स्पष्ट फोटो लें। प्राकृतिक रोशनी में सबसे अच्छा परिणाम।',
+                step2t:'२. AI विश्लेषण', step2d:'डीप लर्निंग तस्वीर को स्कैन करके बीमारी पहचानती है।',
+                step3t:'३. उपचार पाएं', step3d:'विवरण और अनुशंसित सप्लीमेंट्स प्राप्त करें।',
+                start_scan:'स्कैन शुरू करें',
+                meet_dev:'डेवलपर से मिलें',
+                upload_title:'पत्ती स्कैन करें', upload_sub:'फोटो अपलोड करें या कैमरा खोलें। AI तुरंत बीमारी पहचानेगा।',
+                choose_photo:'फोटो चुनें', open_camera:'कैमरा खोलें', analyse:'अभी विश्लेषण करें',
+                why_title:'बीमारी पहचानना क्यों जरूरी है?', why_text:'पौधों की बीमारियाँ उपज को प्रभावित करती हैं। जल्दी निदान किसानों को समय पर कार्रवाई करने में मदद करता है।',
+                prevent_title:'रोकथाम के उपाय',
+                footer_tag1:'दुनिया को खाना खिलाने वाले हर किसान के लिए बना। 🌾', footer_tag2:'क्योंकि हर फसल को फलने-फूलने का मौका मिलना चाहिए।',
+                footer_made:'❤️ से बनाया', footer_free:'खेती के लिए हमेशा मुफ़्त।',
+                follow_deal:'🤝 हजारों का AI मुफ़्त दिया। बस १ फॉलो चाहिए। डील ठीक है ना? 😄',
+                ig_float_label:'मुफ़्त AI के लिए फॉलो करें 🌿'
+            },
+            ta: {
+                nav_home:'முகப்பு', nav_ai:'AI இயந்திரம்', nav_supp:'மருந்துகள்', nav_dev:'டெவலப்பர்',
+                hero_chip:'விவசாயிகளுக்காக · எப்போதும் இலவசம்',
+                hero_title1:'தாவர நோயை', hero_title2:'உடனே கண்டுபிடி',
+                hero_sub:'நாங்கள் இதை விவசாயிகளுக்காக உருவாக்கினோம். இப்போது AI உங்கள் கையில் உள்ளது. இலவசம். எப்போதும்.',
+                btn_ai:'AI இயந்திரம்', btn_supp:'மருந்துகள்',
+                stat1:'தாவர வகைகள்', stat2:'நோய்கள்', stat3:'AI துல்லியம்', stat4:'விவசாயிகளுக்கு',
+                sec_plants:'ஆதரிக்கப்பட்ட தாவரங்கள்', sec_covered:'14 பயிர்கள்', scan_now:'ஸ்கேன்',
+                how_title:'எப்படி செயல்படுகிறது', how_steps:'3 எளிய படிகள்',
+                step1t:'1. புகைப்படம் எடு', step1d:'இலையை தெளிவாக புகைப்படம் எடுங்கள்.',
+                step2t:'2. AI பகுப்பாய்வு', step2d:'ஆழமான கற்றல் நோயை அடையாளம் காண்கிறது.',
+                step3t:'3. சிகிச்சை பெறுங்கள்', step3d:'விளக்கம் மற்றும் பரிந்துரைக்கப்பட்ட மருந்துகளை பெறுங்கள்.',
+                start_scan:'ஸ்கேன் தொடங்கு',
+                meet_dev:'டெவலப்பரை சந்திக்க',
+                upload_title:'இலையை ஸ்கேன் செய்யுங்கள்', upload_sub:'புகைப்படம் பதிவேற்றவும் அல்லது கேமரா பயன்படுத்தவும்.',
+                choose_photo:'புகைப்படம் தேர்வு', open_camera:'கேமரா திற', analyse:'இப்போது பகுப்பாய்வு',
+                why_title:'நோயை கண்டுபிடிப்பது ஏன்?', why_text:'தாவர நோய்கள் வளர்ச்சியை பாதிக்கின்றன. ஆரம்பகால கண்டறிதல் விவசாயிகளுக்கு உதவுகிறது.',
+                prevent_title:'தடுப்பு குறிப்புகள்',
+                footer_tag1:'உலகை ஊட்டும் ஒவ்வொரு விவசாயிக்காக. 🌾', footer_tag2:'ஒவ்வொரு பயிரும் வளர வேண்டும்.',
+                footer_made:'❤️ உடன் உருவாக்கப்பட்டது', footer_free:'விவசாயத்திற்கு எப்போதும் இலவசம்.',
+                follow_deal:'🤝 இலவச AI கொடுத்தோம். 1 follow மட்டும் வேண்டும். சரிதானே? 😄',
+                ig_float_label:'இலவச AI க்கு follow செய்யுங்கள் 🌿'
+            },
+            te: {
+                nav_home:'హోమ్', nav_ai:'AI ఇంజిన్', nav_supp:'సప్లిమెంట్స్', nav_dev:'డెవలపర్',
+                hero_chip:'రైతుల కోసం · ఎప్పుడూ ఉచితం',
+                hero_title1:'మొక్క వ్యాధిని', hero_title2:'వెంటనే గుర్తించండి',
+                hero_sub:'మేము దీన్ని రైతుల కోసం నిర్మించాము. ఇప్పుడు AI మీ చేతిలో ఉంది. ఉచితం. ఎప్పుడూ.',
+                btn_ai:'AI ఇంజిన్ ప్రయత్నించు', btn_supp:'సప్లిమెంట్స్',
+                stat1:'మొక్క రకాలు', stat2:'వ్యాధులు', stat3:'AI ఖచ్చితత్వం', stat4:'రైతులకు',
+                sec_plants:'మద్దతు ఉన్న మొక్కలు', sec_covered:'14 పంటలు', scan_now:'స్కాన్ చేయి',
+                how_title:'ఇది ఎలా పని చేస్తుంది', how_steps:'3 సులభమైన దశలు',
+                step1t:'1. ఫోటో తీయండి', step1d:'ఆకు యొక్క స్పష్టమైన ఫోటో తీయండి.',
+                step2t:'2. AI విశ్లేషణ', step2d:'డీప్ లెర్నింగ్ వ్యాధిని గుర్తిస్తుంది.',
+                step3t:'3. చికిత్స పొందండి', step3d:'వివరణ మరియు సిఫార్సు చేసిన సప్లిమెంట్స్ పొందండి.',
+                start_scan:'స్కాన్ ప్రారంభించు',
+                meet_dev:'డెవలపర్‌ని కలవండి',
+                upload_title:'ఆకు స్కాన్ చేయండి', upload_sub:'ఫోటో అప్‌లోడ్ చేయండి లేదా కెమెరా తెరవండి.',
+                choose_photo:'ఫోటో ఎంచుకో', open_camera:'కెమెరా తెరవు', analyse:'ఇప్పుడు విశ్లేషించు',
+                why_title:'వ్యాధిని గుర్తించడం ఎందుకు?', why_text:'మొక్క వ్యాధులు దిగుబడిని ప్రభావితం చేస్తాయి. ముందుగా నిర్ధారణ చేయడం రైతులకు సహాయపడుతుంది.',
+                prevent_title:'నివారణ చిట్కాలు',
+                footer_tag1:'ప్రపంచాన్ని పోషించే ప్రతి రైతు కోసం. 🌾', footer_tag2:'ప్రతి పంట వృద్ధి చెందాలి.',
+                footer_made:'❤️ తో తయారు చేయబడింది', footer_free:'వ్యవసాయానికి ఎప్పుడూ ఉచితం.',
+                follow_deal:'🤝 వేల రూపాయల AI ఉచితంగా ఇచ్చాం. 1 follow మాత్రమే కావాలి. డీల్ సరైనదే కదా? 😄',
+                ig_float_label:'ఉచిత AI కోసం follow చేయండి 🌿'
+            },
+            kn: {
+                nav_home:'ಮುಖಪುಟ', nav_ai:'AI ಎಂಜಿನ್', nav_supp:'ಸಪ್ಲಿಮೆಂಟ್ಸ್', nav_dev:'ಡೆವಲಪರ್',
+                hero_chip:'ರೈತರಿಗಾಗಿ · ಯಾವಾಗಲೂ ಉಚಿತ',
+                hero_title1:'ಸಸ್ಯ ರೋಗವನ್ನು', hero_title2:'ತಕ್ಷಣ ಪತ್ತೆ ಮಾಡಿ',
+                hero_sub:'ನಾವು ಇದನ್ನು ರೈತರಿಗಾಗಿ ನಿರ್ಮಿಸಿದ್ದೇವೆ. ಈಗ AI ನಿಮ್ಮ ಕೈಯಲ್ಲಿದೆ. ಉಚಿತ. ಯಾವಾಗಲೂ.',
+                btn_ai:'AI ಎಂಜಿನ್ ಬಳಸಿ', btn_supp:'ಸಪ್ಲಿಮೆಂಟ್ಸ್',
+                stat1:'ಸಸ್ಯ ವಿಧಗಳು', stat2:'ರೋಗಗಳು', stat3:'AI ನಿಖರತೆ', stat4:'ರೈತರಿಗೆ',
+                sec_plants:'ಬೆಂಬಲಿತ ಸಸ್ಯಗಳು', sec_covered:'14 ಬೆಳೆಗಳು', scan_now:'ಸ್ಕ್ಯಾನ್ ಮಾಡಿ',
+                how_title:'ಇದು ಹೇಗೆ ಕಾರ್ಯ ನಿರ್ವಹಿಸುತ್ತದೆ', how_steps:'3 ಸರಳ ಹಂತಗಳು',
+                step1t:'1. ಫೋಟೋ ತೆಗೆಯಿರಿ', step1d:'ಎಲೆಯ ಸ್ಪಷ್ಟ ಫೋಟೋ ತೆಗೆಯಿರಿ.',
+                step2t:'2. AI ವಿಶ್ಲೇಷಣೆ', step2d:'ಡೀಪ್ ಲರ್ನಿಂಗ್ ರೋಗವನ್ನು ಗುರುತಿಸುತ್ತದೆ.',
+                step3t:'3. ಚಿಕಿತ್ಸೆ ಪಡೆಯಿರಿ', step3d:'ವಿವರಣೆ ಮತ್ತು ಶಿಫಾರಸು ಮಾಡಿದ ಸಪ್ಲಿಮೆಂಟ್ಸ್ ಪಡೆಯಿರಿ.',
+                start_scan:'ಸ್ಕ್ಯಾನ್ ಪ್ರಾರಂಭಿಸಿ',
+                meet_dev:'ಡೆವಲಪರ್ ಅನ್ನು ಭೇಟಿ ಮಾಡಿ',
+                upload_title:'ಎಲೆ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ', upload_sub:'ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಅಥವಾ ಕ್ಯಾಮೆರಾ ಬಳಸಿ.',
+                choose_photo:'ಫೋಟೋ ಆಯ್ಕೆ', open_camera:'ಕ್ಯಾಮೆರಾ ತೆರೆಯಿರಿ', analyse:'ಈಗ ವಿಶ್ಲೇಷಿಸಿ',
+                why_title:'ರೋಗ ಪತ್ತೆ ಏಕೆ?', why_text:'ಸಸ್ಯ ರೋಗಗಳು ಇಳುವರಿಯ ಮೇಲೆ ಪರಿಣಾಮ ಬೀರುತ್ತವೆ.',
+                prevent_title:'ತಡೆಗಟ್ಟುವ ಸಲಹೆಗಳು',
+                footer_tag1:'ಜಗತ್ತಿಗೆ ಆಹಾರ ನೀಡುವ ಪ್ರತಿ ರೈತನಿಗಾಗಿ. 🌾', footer_tag2:'ಪ್ರತಿ ಬೆಳೆ ಅರಳಲಿ.',
+                footer_made:'❤️ ನಿಂದ ತಯಾರಿಸಲಾಗಿದೆ', footer_free:'ಕೃಷಿಗೆ ಯಾವಾಗಲೂ ಉಚಿತ.',
+                follow_deal:'🤝 ಉಚಿತ AI ನೀಡಿದ್ದೇವೆ. ಕೇವಲ 1 follow ಬೇಕು. ಒಪ್ಪಂದ ಸರಿಯಲ್ಲವೇ? 😄',
+                ig_float_label:'ಉಚಿತ AI ಗಾಗಿ follow ಮಾಡಿ 🌿'
+            },
+            bn: {
+                nav_home:'হোম', nav_ai:'AI ইঞ্জিন', nav_supp:'সাপ্লিমেন্ট', nav_dev:'ডেভেলপার',
+                hero_chip:'কৃষকদের জন্য · সবসময় বিনামূল্যে',
+                hero_title1:'গাছের রোগ', hero_title2:'তাৎক্ষণিক শনাক্ত করুন',
+                hero_sub:'আমরা এটি কৃষকদের জন্য তৈরি করেছি। এখন AI আপনার হাতে। বিনামূল্যে। সবসময়।',
+                btn_ai:'AI ইঞ্জিন ব্যবহার করুন', btn_supp:'সাপ্লিমেন্ট',
+                stat1:'গাছের ধরন', stat2:'রোগ', stat3:'AI নির্ভুলতা', stat4:'কৃষকদের জন্য',
+                sec_plants:'সমর্থিত গাছপালা', sec_covered:'১৪টি ফসল', scan_now:'স্ক্যান করুন',
+                how_title:'এটি কীভাবে কাজ করে', how_steps:'৩টি সহজ ধাপ',
+                step1t:'১. ছবি তুলুন', step1d:'পাতার স্পষ্ট ছবি তুলুন।',
+                step2t:'২. AI বিশ্লেষণ', step2d:'ডিপ লার্নিং রোগ শনাক্ত করে।',
+                step3t:'৩. চিকিৎসা পান', step3d:'বিবরণ ও প্রস্তাবিত সাপ্লিমেন্ট পান।',
+                start_scan:'স্ক্যান শুরু করুন',
+                meet_dev:'ডেভেলপারের সাথে দেখা করুন',
+                upload_title:'পাতা স্ক্যান করুন', upload_sub:'ছবি আপলোড করুন বা ক্যামেরা ব্যবহার করুন।',
+                choose_photo:'ছবি বেছে নিন', open_camera:'ক্যামেরা খুলুন', analyse:'এখন বিশ্লেষণ করুন',
+                why_title:'রোগ শনাক্ত করা কেন?', why_text:'গাছের রোগ ফলন কমায়। দ্রুত নির্ণয় কৃষকদের সাহায্য করে।',
+                prevent_title:'প্রতিরোধের টিপস',
+                footer_tag1:'পৃথিবীকে খাওয়ানো প্রতিটি কৃষকের জন্য। 🌾', footer_tag2:'প্রতিটি ফসল যেন ফুলে ফলে।',
+                footer_made:'❤️ দিয়ে তৈরি', footer_free:'কৃষির জন্য সবসময় বিনামূল্যে।',
+                follow_deal:'🤝 হাজার টাকার AI বিনামূল্যে দিলাম। শুধু ১টি follow চাই। চুক্তি ঠিক আছে? 😄',
+                ig_float_label:'বিনামূল্যে AI এর জন্য follow করুন 🌿'
+            },
+            gu: {
+                nav_home:'હોમ', nav_ai:'AI એન્જિન', nav_supp:'સપ્લિમેન્ટ', nav_dev:'ડેવલપર',
+                hero_chip:'ખેડૂતો માટે · હંમેશા મફત',
+                hero_title1:'છોડના રોગ', hero_title2:'તરત ઓળખો',
+                hero_sub:'અમે આ ખેડૂતો માટે બનાવ્યું છે. હવે AI તમારા હાથમાં છે. મફત. હંમેશા.',
+                btn_ai:'AI એન્જિન અજમાવો', btn_supp:'સપ્લિમેન્ટ',
+                stat1:'છોડના પ્રકાર', stat2:'રોગ', stat3:'AI ચોકસાઈ', stat4:'ખેડૂતો માટે',
+                sec_plants:'સમર્થિત છોડ', sec_covered:'૧૪ પાક', scan_now:'સ્કેન કરો',
+                how_title:'આ કેવી રીતે કામ કરે', how_steps:'૩ સરળ પગલાં',
+                step1t:'૧. ફોટો લો', step1d:'પાંદડાનો સ્પષ્ટ ફોટો લો.',
+                step2t:'૨. AI વિશ્લેષણ', step2d:'ડીપ લર્નિંગ રોગ ઓળખે છે.',
+                step3t:'૩. સારવાર મેળવો', step3d:'વિગત અને ભલામણ કરેલ સપ્લિમેન્ટ મેળવો.',
+                start_scan:'સ્કેન શરૂ કરો',
+                meet_dev:'ડેવલપરને મળો',
+                upload_title:'પાંદડું સ્કેન કરો', upload_sub:'ફોટો અપલોડ કરો અથવા કેમેરો ખોલો.',
+                choose_photo:'ફોટો પસંદ કરો', open_camera:'કેમેરો ખોલો', analyse:'હવે વિશ્લેષણ કરો',
+                why_title:'રોગ ઓળખવો કેમ?', why_text:'છોડના રોગ ઉત્પાદન ઘટાડે છે. વહેલી ઓળખ ખેડૂતોને મદદ કરે છે.',
+                prevent_title:'નિવારણ ટિપ્સ',
+                footer_tag1:'દુનિયાને ખવડાવનાર દરેક ખેડૂત માટે. 🌾', footer_tag2:'દરેક પાકને ફૂલવાની તક મળવી જોઈએ.',
+                footer_made:'❤️ સાથે બનાવ્યું', footer_free:'ખેતી માટે હંમેશા મફત.',
+                follow_deal:'🤝 હજારો રૂ.નું AI મફત આપ્યું. ફક્ત ૧ follow જોઈએ. ડીલ ઠીક છે? 😄',
+                ig_float_label:'મફત AI માટે follow કરો 🌿'
+            },
+            pa: {
+                nav_home:'ਘਰ', nav_ai:'AI ਇੰਜਣ', nav_supp:'ਦਵਾਈਆਂ', nav_dev:'ਡਿਵੈਲਪਰ',
+                hero_chip:'ਕਿਸਾਨਾਂ ਲਈ · ਹਮੇਸ਼ਾ ਮੁਫ਼ਤ',
+                hero_title1:'ਪੌਦਿਆਂ ਦੀ ਬਿਮਾਰੀ', hero_title2:'ਤੁਰੰਤ ਪਛਾਣੋ',
+                hero_sub:'ਅਸੀਂ ਇਹ ਕਿਸਾਨਾਂ ਲਈ ਬਣਾਇਆ ਹੈ। ਹੁਣ AI ਤੁਹਾਡੇ ਹੱਥ ਵਿੱਚ ਹੈ। ਮੁਫ਼ਤ। ਹਮੇਸ਼ਾ।',
+                btn_ai:'AI ਇੰਜਣ ਅਜ਼ਮਾਓ', btn_supp:'ਦਵਾਈਆਂ',
+                stat1:'ਪੌਦਿਆਂ ਦੀਆਂ ਕਿਸਮਾਂ', stat2:'ਬਿਮਾਰੀਆਂ', stat3:'AI ਸ਼ੁੱਧਤਾ', stat4:'ਕਿਸਾਨਾਂ ਲਈ',
+                sec_plants:'ਸਮਰਥਿਤ ਪੌਦੇ', sec_covered:'14 ਫਸਲਾਂ', scan_now:'ਸਕੈਨ ਕਰੋ',
+                how_title:'ਇਹ ਕਿਵੇਂ ਕੰਮ ਕਰਦਾ ਹੈ', how_steps:'3 ਆਸਾਨ ਕਦਮ',
+                step1t:'1. ਫੋਟੋ ਲਓ', step1d:'ਪੱਤੇ ਦੀ ਸਾਫ਼ ਫੋਟੋ ਲਓ।',
+                step2t:'2. AI ਵਿਸ਼ਲੇਸ਼ਣ', step2d:'ਡੀਪ ਲਰਨਿੰਗ ਬਿਮਾਰੀ ਪਛਾਣਦਾ ਹੈ।',
+                step3t:'3. ਇਲਾਜ ਪਾਓ', step3d:'ਵੇਰਵਾ ਅਤੇ ਸਿਫ਼ਾਰਸ਼ ਕੀਤੀਆਂ ਦਵਾਈਆਂ ਪਾਓ।',
+                start_scan:'ਸਕੈਨ ਸ਼ੁਰੂ ਕਰੋ',
+                meet_dev:'ਡਿਵੈਲਪਰ ਨੂੰ ਮਿਲੋ',
+                upload_title:'ਪੱਤਾ ਸਕੈਨ ਕਰੋ', upload_sub:'ਫੋਟੋ ਅਪਲੋਡ ਕਰੋ ਜਾਂ ਕੈਮਰਾ ਖੋਲ੍ਹੋ।',
+                choose_photo:'ਫੋਟੋ ਚੁਣੋ', open_camera:'ਕੈਮਰਾ ਖੋਲ੍ਹੋ', analyse:'ਹੁਣ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰੋ',
+                why_title:'ਬਿਮਾਰੀ ਕਿਉਂ ਪਛਾਣੀਏ?', why_text:'ਪੌਦਿਆਂ ਦੀਆਂ ਬਿਮਾਰੀਆਂ ਝਾੜ ਘਟਾਉਂਦੀਆਂ ਹਨ।',
+                prevent_title:'ਰੋਕਥਾਮ ਦੇ ਸੁਝਾਅ',
+                footer_tag1:'ਦੁਨੀਆ ਨੂੰ ਖੁਆਉਣ ਵਾਲੇ ਹਰ ਕਿਸਾਨ ਲਈ. 🌾', footer_tag2:'ਹਰ ਫਸਲ ਨੂੰ ਖਿੜਨ ਦਾ ਮੌਕਾ ਮਿਲੇ।',
+                footer_made:'❤️ ਨਾਲ ਬਣਾਇਆ', footer_free:'ਖੇਤੀ ਲਈ ਹਮੇਸ਼ਾ ਮੁਫ਼ਤ।',
+                follow_deal:'🤝 ਮੁਫ਼ਤ AI ਦਿੱਤਾ। ਬੱਸ 1 follow ਚਾਹੀਦਾ। ਡੀਲ ਠੀਕ ਹੈ? 😄',
+                ig_float_label:'ਮੁਫ਼ਤ AI ਲਈ follow ਕਰੋ 🌿'
+            }
+        };
+
+        let currentLang = localStorage.getItem('leafscan_lang') || 'en';
+
+        function applyLang(lang) {
+            const t = T[lang] || T.en;
+            document.querySelectorAll('[data-t]').forEach(el => {
+                const key = el.getAttribute('data-t');
+                if (t[key] !== undefined) el.textContent = t[key];
+            });
+            document.getElementById('currentLang').textContent = lang.toUpperCase();
+            document.querySelectorAll('.lang-option').forEach(opt => {
+                opt.classList.toggle('active', opt.getAttribute('onclick').includes("'"+lang+"'"));
+            });
+        }
+
+        function setLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('leafscan_lang', lang);
+            applyLang(lang);
+            document.getElementById('langMenu').classList.remove('open');
+        }
+
+        function toggleLang(e) {
+            e.stopPropagation();
+            document.getElementById('langMenu').classList.toggle('open');
+        }
+
+        document.addEventListener('click', () => {
+            document.getElementById('langMenu').classList.remove('open');
+        });
+
         // Fade-up on scroll
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
@@ -605,6 +914,9 @@
         document.querySelectorAll('.nav-link').forEach(a => {
             if (a.getAttribute('href') === path) a.classList.add('active');
         });
+
+        // Apply saved language on load
+        window.addEventListener('DOMContentLoaded', () => applyLang(currentLang));
     </script>
 </body>
 </html>
