@@ -153,6 +153,32 @@
         padding: 0.5rem;
     }
 
+    .supp-placeholder {
+        width: 100%;
+        max-width: 180px;
+        height: 200px;
+        background: linear-gradient(135deg, var(--g9), var(--g10));
+        border-radius: var(--r-md);
+        border: 1px dashed var(--g7);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        font-size: 3rem;
+        color: var(--g4);
+    }
+
+    .supp-placeholder span {
+        font-size: 0.75rem;
+        color: var(--g4);
+        font-weight: 600;
+        text-align: center;
+        padding: 0 1rem;
+        line-height: 1.4;
+    }
+
     .supplement-name {
         font-size: 0.9rem;
         font-weight: 600;
@@ -240,7 +266,9 @@
             Recommended Supplement
             {% endif %}
         </h5>
-        <img src="{{ simage }}" alt="{{ sname }}">
+        <img src="{{ simage }}" alt="{{ sname }}"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="supp-placeholder" style="display:none">🌿<span>{{ sname }}</span></div>
         <div class="supplement-name">{{ sname }}</div>
         <a target="_blank" href="{{ buy_link }}" class="btn-buy">
             <i class="bi bi-cart-fill"></i> Buy Product

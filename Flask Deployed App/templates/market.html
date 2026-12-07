@@ -43,6 +43,32 @@
         margin-bottom: 0.25rem;
     }
 
+    .supp-placeholder {
+        width: 100%;
+        max-width: 130px;
+        height: 150px;
+        background: linear-gradient(135deg, var(--g9), var(--g10));
+        border-radius: var(--r-md);
+        border: 1px dashed var(--g7);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        margin-bottom: 0.25rem;
+        font-size: 2.2rem;
+        color: var(--g4);
+    }
+
+    .supp-placeholder span {
+        font-size: 0.65rem;
+        color: var(--g4);
+        font-weight: 600;
+        text-align: center;
+        padding: 0 0.5rem;
+        line-height: 1.3;
+    }
+
     .market-for {
         font-size: 0.72rem;
         color: var(--text-3);
@@ -101,7 +127,9 @@
         <span class="chip chip-red">🔴 Supplement</span>
         {% endif %}
 
-        <img src="{{ supplement_image[index] }}" alt="{{ supplement_name[index] }}" loading="lazy">
+        <img src="{{ supplement_image[index] }}" alt="{{ supplement_name[index] }}" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="supp-placeholder" style="display:none">🌿<span>{{ supplement_name[index][:30] }}</span></div>
 
         <div class="market-for">For: {{ disease[index] }}</div>
         <div class="market-name">{{ supplement_name[index] }}</div>
