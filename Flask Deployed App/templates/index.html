@@ -1,240 +1,388 @@
 <html>
 {% extends 'base.html' %}
-{% block pagetitle %}AI Engine – LeafScan{% endblock pagetitle %}
+{% block pagetitle %}AI Engine – LeafScan AI{% endblock pagetitle %}
 
 {% block body %}
 <style>
+    .engine-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+        .engine-layout { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 1100px) {
+        .engine-layout { grid-template-columns: 1fr 1.2fr 1fr; }
+    }
+
     .info-card {
         background: var(--surface);
-        border-radius: var(--radius-lg);
-        box-shadow: var(--shadow);
-        border: 1px solid rgba(22,163,74,0.08);
-        padding: 1.5rem;
+        border-radius: var(--r-xl);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border);
+        padding: 1.75rem 1.5rem;
         height: 100%;
     }
+
+    .info-card-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: var(--r-md);
+        background: var(--g9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+        border: 1px solid rgba(22,163,74,0.15);
+    }
+
     .info-card h5 {
-        font-weight: 700;
-        color: var(--primary-deeper);
         font-size: 1rem;
+        font-weight: 700;
+        color: var(--g1);
+        letter-spacing: -0.02em;
         margin-bottom: 0.75rem;
     }
+
     .info-card p, .info-card li {
-        font-size: 0.9rem;
-        color: var(--text-muted);
-        line-height: 1.65;
+        font-size: 0.875rem;
+        color: var(--text-3);
+        line-height: 1.7;
     }
+
+    .info-card ol { padding-left: 1.25rem; }
+    .info-card li { margin-bottom: 0.3rem; }
+
+    /* Upload card — centrepiece */
     .upload-card {
         background: var(--surface);
-        border-radius: var(--radius-lg);
-        box-shadow: var(--shadow-lg);
-        border: 1px solid rgba(22,163,74,0.1);
-        padding: 2rem 1.5rem;
-        text-align: center;
+        border-radius: var(--r-xl);
+        box-shadow: var(--shadow-xl);
+        border: 1px solid var(--border);
+        padding: 2.25rem 1.75rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
     }
-    .upload-card img {
-        width: 100px;
-        height: 100px;
+
+    .upload-plant-img {
+        width: 90px;
+        height: 90px;
         object-fit: contain;
         margin-bottom: 1.25rem;
+        filter: drop-shadow(0 4px 12px rgba(22,163,74,0.2));
     }
-    .camera-btn {
-        display: inline-flex;
+
+    .upload-title {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: var(--g1);
+        letter-spacing: -0.03em;
+        text-align: center;
+        margin-bottom: 0.4rem;
+    }
+
+    .upload-sub {
+        font-size: 0.82rem;
+        color: var(--text-3);
+        text-align: center;
+        margin-bottom: 1.75rem;
+        line-height: 1.5;
+    }
+
+    .upload-actions {
+        display: flex;
+        flex-direction: column;
         align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+
+    .btn-upload {
+        display: flex;
+        align-items: center;
+        justify-content: center;
         gap: 0.5rem;
-        background: rgba(22,163,74,0.08);
-        color: var(--primary-deeper);
-        border: 1.5px solid var(--primary-light);
+        width: 100%;
+        max-width: 280px;
+        background: linear-gradient(135deg, var(--g5), var(--g4));
+        color: #fff;
+        border: none;
         border-radius: 50rem;
-        padding: 0.65rem 1.4rem;
+        padding: 0.85rem 1.5rem;
+        font-weight: 700;
+        font-size: 0.95rem;
+        cursor: pointer;
+        box-shadow: var(--shadow-green);
+        transition: all 0.22s cubic-bezier(0.34,1.56,0.64,1);
+        min-height: 50px;
+    }
+
+    .btn-upload:hover {
+        background: linear-gradient(135deg, var(--g4), var(--g3));
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 10px 36px rgba(22,163,74,0.4);
+    }
+
+    .btn-camera {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        width: 100%;
+        max-width: 280px;
+        background: rgba(22,163,74,0.06);
+        color: var(--g3);
+        border: 1.5px solid rgba(22,163,74,0.2);
+        border-radius: 50rem;
+        padding: 0.85rem 1.5rem;
         font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        min-height: 50px;
+    }
+
+    .btn-camera:hover {
+        background: rgba(22,163,74,0.12);
+        border-color: rgba(22,163,74,0.4);
+        transform: translateY(-1px);
+    }
+
+    .file-name {
+        font-size: 0.8rem;
+        color: var(--text-3);
+        text-align: center;
+    }
+
+    .divider-or {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        max-width: 280px;
+        color: var(--text-3);
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .divider-or::before, .divider-or::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+    }
+
+    #camera-container {
+        width: 100%;
+        max-width: 320px;
+        margin: 0.75rem 0;
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        background: #000;
+        display: none;
+    }
+
+    #camera-feed {
+        width: 100%;
+        display: block;
+        border-radius: var(--r-lg);
+    }
+
+    #capture-btn {
+        width: 100%;
+        max-width: 280px;
+        margin-top: 0.6rem;
+        background: var(--g1);
+        color: #fff;
+        border: none;
+        border-radius: 50rem;
+        padding: 0.7rem 1.5rem;
+        font-weight: 700;
         cursor: pointer;
         font-size: 0.9rem;
         transition: all 0.2s;
-        min-height: 44px;
+        min-height: 46px;
     }
-    .camera-btn:hover {
-        background: rgba(22,163,74,0.15);
-    }
-    #camera-container {
-        margin-top: 1rem;
-        border-radius: var(--radius);
-        overflow: hidden;
-        background: #000;
-    }
-    #camera-feed {
-        width: 100%;
-        max-width: 320px;
-        border-radius: var(--radius);
-        display: block;
-        margin: 0 auto;
-    }
-    #capture-btn {
-        margin-top: 0.75rem;
-        background: var(--primary-deeper);
-        color: #fff;
-        border: none;
-        border-radius: 50rem;
-        padding: 0.6rem 1.5rem;
-        font-weight: 600;
-        cursor: pointer;
-    }
+
+    #capture-btn:hover { background: var(--g2); }
+
     #preview {
-        margin-top: 1rem;
-        border-radius: var(--radius);
-        max-width: 100%;
-    }
-    .submit-btn {
-        background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-        color: #fff;
-        border: none;
-        border-radius: 50rem;
-        padding: 0.8rem 2.5rem;
-        font-weight: 700;
-        font-size: 1rem;
-        cursor: pointer;
-        box-shadow: 0 4px 14px rgba(22,163,74,0.4);
-        transition: all 0.2s;
-        min-height: 50px;
         width: 100%;
         max-width: 280px;
+        border-radius: var(--r-lg);
+        margin: 0.75rem 0;
+        display: none;
+        box-shadow: var(--shadow-md);
     }
-    .submit-btn:hover {
-        background: linear-gradient(135deg, var(--primary-dark), var(--primary-deeper));
-        transform: translateY(-1px);
-        box-shadow: 0 6px 20px rgba(22,163,74,0.5);
+
+    .btn-submit {
+        width: 100%;
+        max-width: 280px;
+        background: linear-gradient(135deg, var(--g5), var(--g4));
+        color: #fff;
+        border: none;
+        border-radius: 50rem;
+        padding: 1rem 2rem;
+        font-weight: 800;
+        font-size: 1rem;
+        cursor: pointer;
+        box-shadow: var(--shadow-green);
+        transition: all 0.22s cubic-bezier(0.34,1.56,0.64,1);
+        min-height: 54px;
+        letter-spacing: -0.01em;
+        margin-top: 0.5rem;
     }
+
+    .btn-submit:hover {
+        background: linear-gradient(135deg, var(--g4), var(--g3));
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 10px 36px rgba(22,163,74,0.4);
+    }
+
+    .btn-submit:active { transform: scale(0.97); }
 </style>
 
-<!-- Page heading -->
-<div class="text-center mb-4">
-    <div class="hero-chip">🍀 AI Powered</div>
-    <h1 class="page-title" style="font-size: clamp(1.8rem, 6vw, 2.8rem);">AI Engine</h1>
-    <p class="page-subtitle mt-2">Upload a leaf photo — the AI will detect the disease instantly</p>
+<!-- Heading -->
+<div class="mb-4 fade-up">
+    <div class="section-eyebrow">AI-Powered Analysis</div>
+    <h1 class="section-title">AI Engine 🍀</h1>
+    <p class="section-sub">Upload or capture a leaf photo — results in seconds.</p>
 </div>
 
-<div class="row g-3 mb-3">
+<div class="engine-layout">
+
     <!-- Why detect -->
-    <div class="col-12 col-md-4">
-        <div class="info-card">
-            <h5><i class="bi bi-question-circle-fill me-2 text-success"></i>Why Detect Disease?</h5>
-            <p>Plant diseases affect growth and yield. Early, accurate diagnosis helps farmers act fast, save crops, and avoid wasting money on wrong treatments.</p>
-        </div>
+    <div class="info-card fade-up">
+        <div class="info-card-icon">🔬</div>
+        <h5>Why Detect Disease?</h5>
+        <p>Plant diseases affect growth and yield. Early, accurate diagnosis helps farmers act fast, save crops, and avoid wasting money on wrong treatments. Without proper identification, disease control can be a waste of time and money.</p>
     </div>
 
-    <!-- Upload -->
-    <div class="col-12 col-md-4">
-        <div class="upload-card">
-            <img src="https://www.pngjoy.com/pngl/250/4840262_plants-png-indoors-tropical-plant-png-hd-png.png" alt="Plant">
+    <!-- Upload card -->
+    <div class="upload-card fade-up">
+        <img src="https://www.pngjoy.com/pngl/250/4840262_plants-png-indoors-tropical-plant-png-hd-png.png" class="upload-plant-img" alt="Plant">
+        <div class="upload-title">Scan Your Leaf</div>
+        <p class="upload-sub">Upload a photo or use your camera. Our AI will detect the disease instantly.</p>
 
-            <form action="/submit" method="POST" enctype="multipart/form-data">
-                <input type="file" id="actual-btn" name="image" accept="image/*">
+        <form action="/submit" method="POST" enctype="multipart/form-data" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:0.75rem;">
+            <input type="file" id="actual-btn" name="image" accept="image/*">
 
-                <div class="d-flex flex-column align-items-center gap-2 mb-3">
-                    <label class="upload-label" for="actual-btn">
-                        <i class="bi bi-image"></i> Choose Photo
-                    </label>
-                    <label class="camera-btn" id="camera-btn">
-                        <i class="bi bi-camera"></i> Open Camera
-                    </label>
-                    <span id="file-chosen">No file chosen</span>
+            <div class="upload-actions">
+                <label class="btn-upload" for="actual-btn">
+                    <i class="bi bi-image"></i> Choose Photo
+                </label>
+
+                <div class="divider-or">or</div>
+
+                <div class="btn-camera" id="camera-btn">
+                    <i class="bi bi-camera-fill"></i> Open Camera
                 </div>
 
-                <!-- Camera -->
-                <div id="camera-container" style="display:none;">
-                    <video id="camera-feed" autoplay playsinline></video>
-                    <br>
-                    <button type="button" id="capture-btn">
-                        <i class="bi bi-camera-fill me-1"></i>Capture
-                    </button>
-                </div>
+                <span class="file-name" id="file-chosen">No file chosen</span>
+            </div>
 
-                <img id="preview" src="#" alt="Preview" style="display:none; max-width:100%; border-radius:0.75rem; margin-bottom:1rem;">
+            <div id="camera-container">
+                <video id="camera-feed" autoplay playsinline></video>
+            </div>
+            <button type="button" id="capture-btn" style="display:none;">
+                <i class="bi bi-camera-fill me-1"></i> Capture Photo
+            </button>
 
-                <p class="text-muted" style="font-size:0.82rem; margin-bottom:1rem;">Upload your plant's leaf image and let AI do the magic ✨</p>
+            <img id="preview" src="#" alt="Preview">
 
-                <center>
-                    <button type="submit" class="submit-btn">
-                        <i class="bi bi-send-fill me-2"></i>Analyse
-                    </button>
-                </center>
-            </form>
-        </div>
+            <button type="submit" class="btn-submit">
+                <i class="bi bi-send-fill me-2"></i> Analyse Now
+            </button>
+        </form>
     </div>
 
-    <!-- Prevention tips -->
-    <div class="col-12 col-md-4">
-        <div class="info-card">
-            <h5><i class="bi bi-shield-check-fill me-2 text-success"></i>Prevention Tips</h5>
-            <ol style="padding-left:1.2rem;">
-                <li>Follow good sanitation practices</li>
-                <li>Fertilize to keep plants healthy</li>
-                <li>Inspect plants before bringing home</li>
-                <li>Allow soil to warm before planting</li>
-                <li>Rotate crops each season</li>
-                <li>Provide good air circulation</li>
-                <li>Remove diseased stems &amp; foliage</li>
-            </ol>
-            <a target="_blank" href="https://www.thespruce.com/prevent-plant-diseases-in-your-garden-2539511"
-               class="btn btn-sm" style="background:var(--primary-light);color:var(--primary-deeper);border-radius:50rem;font-weight:600;padding:0.5rem 1.2rem;">
-                More Info <i class="bi bi-arrow-right ms-1"></i>
-            </a>
-        </div>
+    <!-- Prevention -->
+    <div class="info-card fade-up">
+        <div class="info-card-icon">🛡️</div>
+        <h5>Prevention Tips</h5>
+        <ol>
+            <li>Follow good sanitation practices</li>
+            <li>Fertilize to keep plants healthy</li>
+            <li>Inspect plants before bringing home</li>
+            <li>Allow soil to warm before planting</li>
+            <li>Rotate crops each season</li>
+            <li>Provide good air circulation</li>
+            <li>Remove diseased stems &amp; foliage</li>
+        </ol>
+        <a target="_blank" href="https://www.thespruce.com/prevent-plant-diseases-in-your-garden-2539511"
+           class="chip chip-green" style="text-decoration:none; margin-top:1rem; display:inline-flex;">
+            More Info <i class="bi bi-arrow-right ms-1"></i>
+        </a>
     </div>
+
 </div>
 
 <script>
     const actualBtn = document.getElementById('actual-btn');
     const fileChosen = document.getElementById('file-chosen');
+    const cameraBtn = document.getElementById('camera-btn');
+    const cameraContainer = document.getElementById('camera-container');
+    const captureBtn = document.getElementById('capture-btn');
+    const preview = document.getElementById('preview');
     let capturedFile = null;
 
     actualBtn.addEventListener('change', function () {
         fileChosen.textContent = this.files[0] ? this.files[0].name : 'No file chosen';
+        if (this.files[0]) {
+            const reader = new FileReader();
+            reader.onload = e => { preview.src = e.target.result; preview.style.display = 'block'; };
+            reader.readAsDataURL(this.files[0]);
+        }
     });
 
-    document.getElementById('camera-btn').addEventListener('click', function () {
-        document.getElementById('camera-container').style.display = 'block';
-        startCamera();
-    });
-
-    async function startCamera() {
-        const videoElement = document.getElementById('camera-feed');
+    cameraBtn.addEventListener('click', async function () {
+        cameraContainer.style.display = 'block';
+        captureBtn.style.display = 'flex';
         try {
             const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
-            videoElement.srcObject = stream;
+            document.getElementById('camera-feed').srcObject = stream;
         } catch (err) {
-            console.error('Camera error:', err);
-            alert('Camera not accessible. Please upload a photo instead.');
+            alert('Camera not available. Please upload a photo.');
+            cameraContainer.style.display = 'none';
+            captureBtn.style.display = 'none';
         }
-    }
+    });
 
-    document.getElementById('capture-btn').addEventListener('click', function () {
+    captureBtn.addEventListener('click', function () {
         const video = document.getElementById('camera-feed');
         const canvas = document.createElement('canvas');
         canvas.width = video.videoWidth;
         canvas.height = video.videoHeight;
         canvas.getContext('2d').drawImage(video, 0, 0);
-
         const dataUrl = canvas.toDataURL('image/jpeg');
-        const imageBlob = dataURItoBlob(dataUrl);
-        capturedFile = new File([imageBlob], 'camera_image.jpg', { type: 'image/jpeg' });
 
-        const dataTransfer = new DataTransfer();
-        dataTransfer.items.add(capturedFile);
-        actualBtn.files = dataTransfer.files;
+        const blob = dataURItoBlob(dataUrl);
+        capturedFile = new File([blob], 'camera_image.jpg', { type: 'image/jpeg' });
+        const dt = new DataTransfer();
+        dt.items.add(capturedFile);
+        actualBtn.files = dt.files;
+
         fileChosen.textContent = capturedFile.name;
-
-        const preview = document.getElementById('preview');
         preview.src = dataUrl;
         preview.style.display = 'block';
 
-        document.getElementById('camera-container').style.display = 'none';
+        cameraContainer.style.display = 'none';
+        captureBtn.style.display = 'none';
+        if (video.srcObject) video.srcObject.getTracks().forEach(t => t.stop());
     });
 
     function dataURItoBlob(dataURI) {
-        const byteString = atob(dataURI.split(',')[1]);
-        const ab = new ArrayBuffer(byteString.length);
+        const b = atob(dataURI.split(',')[1]);
+        const ab = new ArrayBuffer(b.length);
         const ia = new Uint8Array(ab);
-        for (let i = 0; i < byteString.length; i++) ia[i] = byteString.charCodeAt(i);
+        for (let i = 0; i < b.length; i++) ia[i] = b.charCodeAt(i);
         return new Blob([ia], { type: 'image/jpeg' });
     }
 </script>
