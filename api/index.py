@@ -9,7 +9,7 @@ app = Flask(__name__,
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
 GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/models"
 # Try flash-2 first, fall back to 1.5
-GEMINI_MODELS = ["gemini-2.0-flash", "gemini-1.5-flash", "gemini-1.5-flash-latest"]
+GEMINI_MODELS = ["gemini-2.0-flash-exp", "gemini-1.5-flash", "gemini-1.5-flash-002"]
 
 UPLOAD_DIR = '/tmp/uploads'
 os.makedirs(UPLOAD_DIR, exist_ok=True)
