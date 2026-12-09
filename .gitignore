@@ -16,6 +16,8 @@ build/
 # Uploads (user images)
 Flask Deployed App/static/uploads/*
 !Flask Deployed App/static/uploads/.gitkeep
+static/uploads/*
+!static/uploads/.gitkeep
 
 # Env
 .env

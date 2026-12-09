@@ -1,0 +1,352 @@
+{% extends 'base.html' %}
+{% block pagetitle %}{{ title }} – LeafScan AI{% endblock pagetitle %}
+{% block body %}
+
+<style>
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: var(--text-3);
+        text-decoration: none;
+        font-size: 0.85rem;
+        font-weight: 600;
+        padding: 0.5rem 1rem 0.5rem 0.75rem;
+        border-radius: 50rem;
+        background: rgba(0,0,0,0.04);
+        border: 1px solid rgba(0,0,0,0.07);
+        transition: all 0.2s;
+        margin-bottom: 1.5rem;
+    }
+    .back-link:hover { background: rgba(0,0,0,0.07); color: var(--text); transform: translateX(-2px); }
+
+    .result-hero { text-align: center; margin-bottom: 2rem; }
+    .result-title { font-size: clamp(1.6rem, 5vw, 2.5rem); font-weight: 900; color: var(--g1); letter-spacing: -0.04em; line-height: 1.1; }
+    .result-img-wrap { display: inline-block; border-radius: var(--r-xl); box-shadow: var(--shadow-xl); overflow: hidden; max-width: 300px; width: 100%; margin-top: 1.5rem; border: 3px solid rgba(22,163,74,0.12); }
+    .result-img-wrap img { width: 100%; height: auto; display: block; }
+
+    /* Uploaded image display */
+    .uploaded-img-wrap { display: inline-block; border-radius: var(--r-xl); box-shadow: var(--shadow-xl); overflow: hidden; max-width: 300px; width: 100%; margin-top: 1.5rem; border: 3px solid rgba(22,163,74,0.3); }
+    .uploaded-img-wrap img { width: 100%; height: auto; display: block; }
+    .uploaded-label { font-size: 0.75rem; color: var(--g4); font-weight: 700; text-align: center; margin-top: 0.4rem; letter-spacing: 0.05em; text-transform: uppercase; }
+
+    .cards-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 2rem; }
+    @media (min-width: 768px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1100px) { .cards-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .result-card { background: var(--surface); border-radius: var(--r-xl); box-shadow: var(--shadow-md); border: 1px solid var(--border); padding: 1.75rem 1.5rem; height: 100%; }
+    .result-card-icon { width: 44px; height: 44px; border-radius: var(--r-md); background: var(--g9); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 1rem; border: 1px solid rgba(22,163,74,0.15); }
+    .result-card h5 { font-size: 0.95rem; font-weight: 700; color: var(--g1); letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+    .result-card p { font-size: 0.875rem; color: var(--text-3); line-height: 1.7; margin: 0; }
+
+    .supplement-card { background: var(--surface); border-radius: var(--r-xl); box-shadow: var(--shadow-md); border: 1px solid var(--border); padding: 1.75rem 1.5rem; text-align: center; height: 100%; display: flex; flex-direction: column; align-items: center; }
+    .supplement-card-icon { width: 44px; height: 44px; border-radius: var(--r-md); background: var(--g9); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; margin-bottom: 1rem; border: 1px solid rgba(22,163,74,0.15); }
+    .supplement-card h5 { font-size: 0.95rem; font-weight: 700; color: var(--g1); letter-spacing: -0.02em; margin-bottom: 1rem; }
+    .supplement-card img { width: 100%; max-width: 180px; height: 200px; object-fit: contain; border-radius: var(--r-md); margin-bottom: 1rem; background: var(--g10); padding: 0.5rem; }
+    .supp-placeholder { width: 100%; max-width: 180px; height: 200px; background: linear-gradient(135deg, var(--g9), var(--g10)); border-radius: var(--r-md); border: 1px dashed var(--g7); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; margin-bottom: 1rem; font-size: 3rem; color: var(--g4); }
+    .supp-placeholder span { font-size: 0.75rem; color: var(--g4); font-weight: 600; text-align: center; padding: 0 1rem; line-height: 1.4; }
+    .supplement-name { font-size: 0.9rem; font-weight: 600; color: var(--text-2); margin-bottom: 1rem; flex: 1; }
+    .btn-buy { display: inline-flex; align-items: center; gap: 0.5rem; background: linear-gradient(135deg, var(--g5), var(--g4)); color: #fff; text-decoration: none; border-radius: 50rem; padding: 0.75rem 1.75rem; font-weight: 700; font-size: 0.9rem; box-shadow: var(--shadow-green); transition: all 0.22s cubic-bezier(0.34,1.56,0.64,1); min-height: 46px; width: 100%; justify-content: center; }
+    .btn-buy:hover { background: linear-gradient(135deg, var(--g4), var(--g3)); transform: translateY(-2px); box-shadow: 0 10px 36px rgba(22,163,74,0.4); color: #fff; }
+
+    /* ===== GEMINI AI ANALYSIS SECTION ===== */
+    .ai-section { margin-top: 3rem; }
+    .ai-section-title { display: flex; align-items: center; gap: 0.75rem; font-size: 1.4rem; font-weight: 900; color: var(--g1); letter-spacing: -0.03em; margin-bottom: 0.5rem; }
+    .ai-badge { display: inline-flex; align-items: center; gap: 0.4rem; background: linear-gradient(135deg, #4285f4, #34a853); color: #fff; border-radius: 50rem; padding: 0.3rem 0.9rem; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.03em; }
+    .ai-badge-row { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2rem; }
+
+    /* Urgency badge */
+    .urgency-badge { display: inline-flex; align-items: center; gap: 0.4rem; border-radius: 50rem; padding: 0.4rem 1rem; font-size: 0.82rem; font-weight: 800; letter-spacing: 0.02em; }
+    .urgency-immediate { background: #fee2e2; color: #991b1b; }
+    .urgency-week { background: #fef3c7; color: #92400e; }
+    .urgency-monitor { background: #dbeafe; color: #1e40af; }
+    .urgency-none { background: #dcfce7; color: #166534; }
+
+    /* Severity badge */
+    .severity-badge { display: inline-flex; align-items: center; gap: 0.3rem; border-radius: 50rem; padding: 0.3rem 0.85rem; font-size: 0.78rem; font-weight: 700; }
+    .sev-healthy { background: #dcfce7; color: #166534; }
+    .sev-mild { background: #fef9c3; color: #854d0e; }
+    .sev-moderate { background: #fef3c7; color: #92400e; }
+    .sev-severe { background: #fee2e2; color: #991b1b; }
+    .sev-critical { background: #fce7f3; color: #9d174d; }
+
+    /* AI cards */
+    .ai-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 640px) { .ai-grid { grid-template-columns: 1fr 1fr; } }
+    @media (min-width: 1100px) { .ai-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .ai-card { background: var(--surface); border-radius: var(--r-xl); border: 1px solid var(--border); box-shadow: var(--shadow-md); padding: 1.5rem; }
+    .ai-card-head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+    .ai-card-icon { width: 38px; height: 38px; border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .ai-card-label { font-size: 0.88rem; font-weight: 800; color: var(--text); letter-spacing: -0.01em; }
+
+    .ai-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+    .ai-list li { font-size: 0.84rem; color: var(--text-3); line-height: 1.6; display: flex; gap: 0.5rem; }
+    .ai-list li::before { content: '•'; color: var(--g4); font-weight: 900; flex-shrink: 0; margin-top: 0.05rem; }
+
+    .ai-stat-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .ai-stat { display: flex; flex-direction: column; gap: 0.15rem; background: var(--g10); border-radius: var(--r-md); padding: 0.6rem 1rem; flex: 1; min-width: 110px; }
+    .ai-stat-label { font-size: 0.7rem; color: var(--text-3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
+    .ai-stat-val { font-size: 0.95rem; font-weight: 800; color: var(--g1); }
+
+    /* Farmer advice card */
+    .farmer-advice { background: linear-gradient(135deg, var(--g9), #f0fdf4); border: 1.5px solid rgba(22,163,74,0.2); border-radius: var(--r-xl); padding: 1.5rem; margin-bottom: 1.5rem; display: flex; gap: 1rem; align-items: flex-start; }
+    .farmer-advice-icon { font-size: 2.5rem; flex-shrink: 0; }
+    .farmer-advice-text { font-size: 0.95rem; color: var(--text-2); line-height: 1.7; font-weight: 500; }
+    .farmer-advice-text strong { color: var(--g1); }
+
+    /* Spread risk bar */
+    .spread-bar-wrap { display: flex; flex-direction: column; gap: 0.3rem; }
+    .spread-bar { height: 8px; border-radius: 50rem; background: var(--g10); overflow: hidden; }
+    .spread-bar-fill { height: 100%; border-radius: 50rem; }
+
+    .color-green { background: var(--g9); } .color-green .ai-card-icon { background: var(--g9); }
+    .color-orange { background: #fef3c7; } .color-orange .ai-card-icon { background: #fef3c7; }
+    .color-red { background: #fee2e2; } .color-red .ai-card-icon { background: #fee2e2; }
+    .color-blue { background: #dbeafe; } .color-blue .ai-card-icon { background: #dbeafe; }
+    .color-purple { background: #f3e8ff; } .color-purple .ai-card-icon { background: #f3e8ff; }
+</style>
+
+<a href="/index" class="back-link fade-up">
+    <i class="bi bi-arrow-left"></i> Back to AI Engine
+</a>
+
+<!-- Result heading -->
+<div class="result-hero fade-up">
+    <div class="section-eyebrow">Detection Result</div>
+    <h1 class="result-title">{{ title }} 🍂</h1>
+
+    {% if uploaded_image_uri %}
+    <div class="uploaded-img-wrap">
+        <img src="{{ uploaded_image_uri }}" alt="Your uploaded leaf">
+    </div>
+    <p class="uploaded-label">📸 Your uploaded leaf</p>
+    {% elif uploaded_image %}
+    <div class="uploaded-img-wrap">
+        <img src="/static/uploads/{{ uploaded_image }}" alt="Your uploaded leaf">
+    </div>
+    <p class="uploaded-label">📸 Your uploaded leaf</p>
+    {% else %}
+    <div class="result-img-wrap">
+        <img src="{{ image_url }}" alt="{{ title }}">
+    </div>
+    {% endif %}
+</div>
+
+<!-- CNN result cards -->
+<div class="cards-grid">
+    <div class="result-card fade-up">
+        <div class="result-card-icon">
+            {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}🌱{% else %}📋{% endif %}
+        </div>
+        <h5>
+            {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}
+            Tips to Grow Healthy Plants
+            {% else %}
+            Brief Description
+            {% endif %}
+        </h5>
+        <p>{{ desc }}</p>
+    </div>
+
+    <div class="result-card fade-up">
+        <div class="result-card-icon">
+            {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}💪{% else %}🛡️{% endif %}
+        </div>
+        <h5>
+            {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}
+            Benefits
+            {% else %}
+            Prevention Steps
+            {% endif %}
+        </h5>
+        <p>{{ prevent }}</p>
+    </div>
+
+    {% if pred != 4 %}
+    <div class="supplement-card fade-up">
+        <div class="supplement-card-icon">🛒</div>
+        <h5>
+            {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}
+            Recommended Fertilizer
+            {% else %}
+            Recommended Supplement
+            {% endif %}
+        </h5>
+        <img src="{{ simage }}" alt="{{ sname }}"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <div class="supp-placeholder" style="display:none">🌿<span>{{ sname }}</span></div>
+        <div class="supplement-name">{{ sname }}</div>
+        <a target="_blank" href="{{ buy_link }}" class="btn-buy">
+            <i class="bi bi-cart-fill"></i> Buy Product
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<!-- ===== GEMINI AI DEEP ANALYSIS ===== -->
+{% if gemini %}
+<div class="ai-section fade-up">
+    <div class="ai-section-title">
+        🤖 AI Deep Analysis
+        <span class="ai-badge">✦ Powered by Gemini</span>
+    </div>
+    <p style="font-size:0.85rem;color:var(--text-3);margin-bottom:1.5rem;">Full diagnosis with treatment plan — generated by Google Gemini Vision AI for every uploaded leaf.</p>
+
+    <!-- Urgency + Severity row -->
+    <div class="ai-badge-row">
+        {% set urg = gemini.get('urgency','') %}
+        {% if 'Immediately' in urg %}
+        <span class="urgency-badge urgency-immediate">🚨 {{ urg }}</span>
+        {% elif '1 Week' in urg %}
+        <span class="urgency-badge urgency-week">⚠️ {{ urg }}</span>
+        {% elif 'Monitor' in urg %}
+        <span class="urgency-badge urgency-monitor">👁️ {{ urg }}</span>
+        {% else %}
+        <span class="urgency-badge urgency-none">✅ {{ urg }}</span>
+        {% endif %}
+
+        {% set sev = gemini.get('severity','') %}
+        {% if sev == 'Healthy' %}
+        <span class="severity-badge sev-healthy">🌿 {{ sev }}</span>
+        {% elif sev == 'Mild' %}
+        <span class="severity-badge sev-mild">🟡 {{ sev }}</span>
+        {% elif sev == 'Moderate' %}
+        <span class="severity-badge sev-moderate">🟠 {{ sev }}</span>
+        {% elif sev == 'Severe' %}
+        <span class="severity-badge sev-severe">🔴 {{ sev }}</span>
+        {% elif sev == 'Critical' %}
+        <span class="severity-badge sev-critical">🆘 {{ sev }}</span>
+        {% endif %}
+
+        <span style="font-size:0.8rem;color:var(--text-3);font-weight:600;">AI Confidence: <strong style="color:var(--g2);">{{ gemini.get('confidence','') }}</strong></span>
+    </div>
+
+    <!-- Farmer Advice -->
+    {% if gemini.get('farmer_advice') %}
+    <div class="farmer-advice">
+        <div class="farmer-advice-icon">👨‍🌾</div>
+        <div class="farmer-advice-text">
+            <strong>Farmer Advice:</strong><br>
+            {{ gemini.farmer_advice }}
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Quick stats -->
+    <div class="ai-stat-row" style="margin-bottom:1.5rem;">
+        <div class="ai-stat">
+            <span class="ai-stat-label">Plant</span>
+            <span class="ai-stat-val">{{ gemini.get('plant_name','–') }}</span>
+        </div>
+        <div class="ai-stat">
+            <span class="ai-stat-label">Disease</span>
+            <span class="ai-stat-val" style="font-size:0.82rem;">{{ gemini.get('disease_name','–') }}</span>
+        </div>
+        <div class="ai-stat">
+            <span class="ai-stat-label">Yield Loss Risk</span>
+            <span class="ai-stat-val" style="font-size:0.82rem;color:#dc2626;">{{ gemini.get('yield_loss_estimate','–') }}</span>
+        </div>
+        <div class="ai-stat">
+            <span class="ai-stat-label">Recovery Time</span>
+            <span class="ai-stat-val" style="font-size:0.82rem;">{{ gemini.get('recovery_time','–') }}</span>
+        </div>
+        <div class="ai-stat">
+            <span class="ai-stat-label">Spread Risk</span>
+            <span class="ai-stat-val" style="font-size:0.82rem;color:#d97706;">{{ gemini.get('spread_risk','–') }}</span>
+        </div>
+        <div class="ai-stat">
+            <span class="ai-stat-label">Best Time to Treat</span>
+            <span class="ai-stat-val" style="font-size:0.78rem;">{{ gemini.get('best_time_to_treat','–') }}</span>
+        </div>
+    </div>
+
+    <!-- AI Analysis grid -->
+    <div class="ai-grid">
+
+        <!-- Symptoms -->
+        {% if gemini.get('symptoms') %}
+        <div class="ai-card">
+            <div class="ai-card-head">
+                <div class="ai-card-icon" style="background:#fef3c7;">🔬</div>
+                <span class="ai-card-label">Visible Symptoms</span>
+            </div>
+            <ul class="ai-list">
+                {% for s in gemini.symptoms %}<li>{{ s }}</li>{% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <!-- Causes -->
+        {% if gemini.get('causes') %}
+        <div class="ai-card">
+            <div class="ai-card-head">
+                <div class="ai-card-icon" style="background:#fee2e2;">🦠</div>
+                <span class="ai-card-label">Cause</span>
+            </div>
+            <p style="font-size:0.875rem;color:var(--text-3);line-height:1.7;">{{ gemini.causes }}</p>
+            {% if gemini.get('weather_conditions') %}
+            <p style="font-size:0.8rem;color:var(--text-3);margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--border);">🌧️ <strong>Favoured by:</strong> {{ gemini.weather_conditions }}</p>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <!-- Organic Treatment -->
+        {% if gemini.get('organic_treatment') %}
+        <div class="ai-card" style="border-top:3px solid #16a34a;">
+            <div class="ai-card-head">
+                <div class="ai-card-icon" style="background:#dcfce7;">🌿</div>
+                <span class="ai-card-label">Organic Treatment</span>
+            </div>
+            <ul class="ai-list">
+                {% for t in gemini.organic_treatment %}<li>{{ t }}</li>{% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <!-- Chemical Treatment -->
+        {% if gemini.get('chemical_treatment') %}
+        <div class="ai-card" style="border-top:3px solid #2563eb;">
+            <div class="ai-card-head">
+                <div class="ai-card-icon" style="background:#dbeafe;">💊</div>
+                <span class="ai-card-label">Chemical Treatment</span>
+            </div>
+            <ul class="ai-list">
+                {% for t in gemini.chemical_treatment %}<li>{{ t }}</li>{% endfor %}
+            </ul>
+            <p style="font-size:0.75rem;color:var(--text-3);margin-top:0.75rem;padding-top:0.5rem;border-top:1px dashed var(--border);">⚠️ Wear protective gear. Follow label dosage.</p>
+        </div>
+        {% endif %}
+
+        <!-- Prevention -->
+        {% if gemini.get('prevention') %}
+        <div class="ai-card">
+            <div class="ai-card-head">
+                <div class="ai-card-icon" style="background:#f3e8ff;">🛡️</div>
+                <span class="ai-card-label">Prevention Steps</span>
+            </div>
+            <ul class="ai-list">
+                {% for p in gemini.prevention %}<li>{{ p }}</li>{% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <!-- Extra tips -->
+        <div class="ai-card">
+            <div class="ai-card-head">
+                <div class="ai-card-icon" style="background:#fef9c3;">💡</div>
+                <span class="ai-card-label">Additional Tips</span>
+            </div>
+            <ul class="ai-list">
+                {% if gemini.get('soil_tip') %}<li>🌱 <strong>Soil:</strong> {{ gemini.soil_tip }}</li>{% endif %}
+                {% if gemini.get('nearby_crop_risk') %}<li>🌾 <strong>Nearby crops:</strong> {{ gemini.nearby_crop_risk }}</li>{% endif %}
+                {% if gemini.get('affected_parts') %}<li>🍃 <strong>Affected parts:</strong> {{ gemini.affected_parts | join(', ') }}</li>{% endif %}
+                {% if gemini.get('best_time_to_treat') %}<li>⏰ <strong>Best time:</strong> {{ gemini.best_time_to_treat }}</li>{% endif %}
+            </ul>
+        </div>
+
+    </div><!-- end ai-grid -->
+</div><!-- end ai-section -->
+{% endif %}
+
+{% endblock body %}

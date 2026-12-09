@@ -1,0 +1,243 @@
+{% extends 'base.html' %}
+{% block pagetitle %}Developer – Purushottam Gaikwad{% endblock pagetitle %}
+
+{% block body %}
+<style>
+    .dev-wrapper {
+        max-width: 480px;
+        margin: 0 auto;
+    }
+
+    .dev-card {
+        background: var(--surface);
+        border-radius: var(--r-2xl);
+        box-shadow: var(--shadow-xl);
+        border: 1px solid var(--border);
+        overflow: hidden;
+    }
+
+    .dev-card-header {
+        background: linear-gradient(135deg, var(--g1), var(--g2), var(--g3));
+        padding: 2.5rem 2rem 2rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .dev-card-header::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle at 60% 40%, rgba(74,222,128,0.15), transparent 60%);
+        pointer-events: none;
+    }
+
+    .dev-avatar {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--g5), var(--g7));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.4rem;
+        margin: 0 auto 1.25rem;
+        box-shadow: 0 6px 24px rgba(0,0,0,0.3), 0 0 0 4px rgba(255,255,255,0.1);
+        position: relative;
+        z-index: 1;
+    }
+
+    .dev-name {
+        font-size: 1.5rem;
+        font-weight: 900;
+        color: #fff;
+        letter-spacing: -0.04em;
+        position: relative;
+        z-index: 1;
+    }
+
+    .dev-role {
+        font-size: 0.82rem;
+        color: rgba(255,255,255,0.6);
+        font-weight: 500;
+        margin-top: 0.3rem;
+        position: relative;
+        z-index: 1;
+        letter-spacing: 0.02em;
+    }
+
+    .dev-card-body {
+        padding: 2rem 1.75rem 1.75rem;
+    }
+
+    .dev-bio {
+        font-size: 0.9rem;
+        color: var(--text-3);
+        line-height: 1.7;
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .farm-quote {
+        font-size: 0.88rem;
+        font-style: italic;
+        color: var(--text-3);
+        line-height: 1.65;
+        text-align: center;
+        margin-bottom: 1.25rem;
+        padding: 1rem 1.25rem;
+        border-left: 3px solid var(--g5);
+        border-radius: 0 var(--r-sm) var(--r-sm) 0;
+        background: var(--g10);
+    }
+
+    .farm-badge {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background: var(--g9);
+        border: 1px solid rgba(22,163,74,0.2);
+        border-radius: var(--r-md);
+        padding: 0.75rem 1.25rem;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--g2);
+        margin-bottom: 1.5rem;
+    }
+
+    .ig-follow-big {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.65rem;
+        background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+        color: #fff;
+        text-decoration: none;
+        border-radius: var(--r-lg);
+        padding: 1.1rem 1.5rem;
+        font-weight: 800;
+        font-size: 1.05rem;
+        box-shadow: 0 6px 24px rgba(220,39,67,0.4);
+        transition: all 0.22s cubic-bezier(0.34,1.56,0.64,1);
+        min-height: 56px;
+        width: 100%;
+        letter-spacing: -0.01em;
+    }
+
+    .ig-follow-big i { font-size: 1.3rem; }
+
+    .ig-follow-big:hover {
+        transform: translateY(-3px) scale(1.02);
+        box-shadow: 0 10px 36px rgba(220,39,67,0.5);
+        color: #fff;
+    }
+
+    .ig-follow-big:active { transform: scale(0.97); }
+
+    .follow-note {
+        text-align: center;
+        font-size: 0.78rem;
+        color: var(--text-3);
+        margin-top: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .follow-note strong { color: var(--g4); }
+</style>
+
+<!-- Heading -->
+<div class="text-center mb-4 fade-up">
+    <div class="section-eyebrow">About</div>
+    <h1 class="section-title">The Team 👨‍💻</h1>
+    <p class="section-sub">The people behind LeafScan AI</p>
+</div>
+
+<!-- Team grid -->
+<div style="display:grid;grid-template-columns:1fr;gap:1.5rem;max-width:900px;margin:0 auto;">
+<style>
+    @media (min-width: 768px) {
+        .team-grid { grid-template-columns: 1fr 1fr !important; }
+    }
+</style>
+<div style="display:grid;grid-template-columns:1fr;gap:1.5rem;" class="team-grid">
+
+<!-- Founder card (Purushottam — first) -->
+<div class="dev-card fade-up">
+        <!-- Header -->
+        <div class="dev-card-header">
+            <div class="dev-avatar">🧑‍🌾</div>
+            <div class="dev-name">Purushottam Gaikwad</div>
+            <div class="dev-role">Founder · Developer &amp; AI Engineer</div>
+        </div>
+
+        <!-- Body -->
+        <div class="dev-card-body">
+            <p class="dev-bio">
+                Hi, I'm <strong>Purushottam Gaikwad</strong> — developer of LeafScan AI.<br><br>
+                I built this because I believe technology should work for the farmer, not against them.
+                Agriculture feeds every soul on this planet, yet farmers are the last to get access to modern tools.
+                This app changes that — powerful AI, completely free, built with deep respect for the people
+                who grow our food. 🌾
+            </p>
+
+            <div class="farm-quote">
+                "If a farmer can save even one crop using this tool, every hour I spent building it was worth it."
+            </div>
+
+            <div class="farm-badge">
+                🌾 Free for Farm Use &nbsp;·&nbsp; No login · No cost · No limits
+            </div>
+
+            <!-- Instagram banner -->
+            <div style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743);border-radius:1rem;padding:1.1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:1.25rem;box-shadow:0 4px 20px rgba(220,39,67,.3);">
+                <div style="color:#fff;">
+                    <div style="font-size:1rem;font-weight:900;letter-spacing:-.02em;"><i class="bi bi-instagram"></i> @Prshttm_gkwd</div>
+                    <div style="font-size:.75rem;opacity:.85;margin-top:.1rem;">This app is 100% free — the only thing I ask is 1 follow 🙏</div>
+                </div>
+                <a href="https://www.instagram.com/Prshttm_gkwd/" target="_blank" style="display:inline-flex;align-items:center;gap:.4rem;background:#fff;color:#dc2743;border-radius:50rem;padding:.6rem 1.3rem;font-weight:800;font-size:.88rem;text-decoration:none;white-space:nowrap;flex-shrink:0;transition:all .2s;">
+                    <i class="bi bi-instagram"></i> Follow Now
+                </a>
+            </div>
+
+            <a href="https://www.instagram.com/Prshttm_gkwd/" target="_blank" class="ig-follow-big">
+                <i class="bi bi-instagram"></i>
+                Follow @Prshttm_gkwd on Instagram
+            </a>
+
+            <p class="follow-note">
+                🤝 You got <strong>free AI</strong> that costs thousands to build.<br>
+                I just need <strong>1 follow</strong> from you. That's the deal. Fair? 😄
+            </p>
+        </div>
+</div>
+
+<!-- Funder card (Pratik — second) -->
+<div class="dev-card fade-up" style="border-top: 3px solid #f59e0b;">
+    <div class="dev-card-header" style="background:linear-gradient(135deg,#78350f,#92400e,#b45309);">
+        <div class="dev-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706);">💼</div>
+        <div class="dev-name">Pratik Darekar</div>
+        <div class="dev-role">Co-Founder &amp; Project Funder</div>
+    </div>
+    <div class="dev-card-body">
+        <p class="dev-bio">
+            <strong>Pratik Darekar</strong> — the person who believed in this vision and made LeafScan AI possible by funding the project.<br><br>
+            Without his support and investment, this free tool for farmers would never have come to life.
+            He stands behind the mission: <em>technology for agriculture, free for everyone.</em> 🌾
+        </p>
+        <div class="farm-quote">
+            "I funded this because I believe every farmer deserves access to the best technology — not just those who can afford it."
+        </div>
+        <div class="farm-badge" style="background:#fef3c7;border-color:rgba(245,158,11,0.2);color:#92400e;">
+            💰 Co-Founder &amp; Project Funder &nbsp;·&nbsp; LeafScan AI
+        </div>
+    </div>
+</div>
+
+</div> <!-- end team-grid -->
+</div> <!-- end outer wrapper -->
+
+{% endblock body %}

@@ -1,0 +1,180 @@
+{% extends 'base.html' %}
+{% block pagetitle %}Global Plant Scanner – LeafScan AI{% endblock %}
+{% block body %}
+<style>
+    .back-link { display:inline-flex;align-items:center;gap:.4rem;color:var(--text-3);text-decoration:none;font-size:.85rem;font-weight:600;padding:.5rem 1rem .5rem .75rem;border-radius:50rem;background:rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.07);transition:all .2s;margin-bottom:1.5rem; }
+    .back-link:hover { background:rgba(0,0,0,.07);color:var(--text);transform:translateX(-2px); }
+    .upload-box { background:var(--surface);border-radius:var(--r-xl);box-shadow:var(--shadow-xl);border:2px dashed rgba(22,163,74,.25);padding:2.5rem 2rem;text-align:center;max-width:480px;margin:0 auto 2rem; }
+    .btn-submit { background:linear-gradient(135deg,var(--g5),var(--g4));color:#fff;border:none;border-radius:50rem;padding:1rem 2.5rem;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:var(--shadow-green);transition:all .22s cubic-bezier(.34,1.56,.64,1);min-height:54px;margin-top:1rem; }
+    .btn-submit:hover { background:linear-gradient(135deg,var(--g4),var(--g3));transform:translateY(-2px) scale(1.02); }
+    .btn-upload-label { display:inline-flex;align-items:center;gap:.5rem;background:var(--g9);color:var(--g2);border:1.5px solid rgba(22,163,74,.2);border-radius:50rem;padding:.85rem 1.75rem;font-weight:700;font-size:.95rem;cursor:pointer;transition:all .2s; }
+    .btn-upload-label:hover { background:rgba(22,163,74,.12); }
+
+    /* Result */
+    .r-img { max-width:280px;border-radius:var(--r-xl);box-shadow:var(--shadow-xl);border:3px solid rgba(22,163,74,.2);display:block;margin:0 auto 1rem; }
+    .urgency-badge { display:inline-flex;align-items:center;gap:.4rem;border-radius:50rem;padding:.4rem 1rem;font-size:.82rem;font-weight:800; }
+    .urgency-immediate { background:#fee2e2;color:#991b1b; }
+    .urgency-week { background:#fef3c7;color:#92400e; }
+    .urgency-monitor { background:#dbeafe;color:#1e40af; }
+    .urgency-none { background:#dcfce7;color:#166534; }
+    .severity-badge { display:inline-flex;align-items:center;gap:.3rem;border-radius:50rem;padding:.3rem .85rem;font-size:.78rem;font-weight:700; }
+    .sev-healthy { background:#dcfce7;color:#166534; }
+    .sev-mild { background:#fef9c3;color:#854d0e; }
+    .sev-moderate { background:#fef3c7;color:#92400e; }
+    .sev-severe { background:#fee2e2;color:#991b1b; }
+    .sev-critical { background:#fce7f3;color:#9d174d; }
+    .ai-grid { display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1.5rem; }
+    @media(min-width:640px){ .ai-grid { grid-template-columns:1fr 1fr; } }
+    @media(min-width:1100px){ .ai-grid { grid-template-columns:repeat(3,1fr); } }
+    .ai-card { background:var(--surface);border-radius:var(--r-xl);border:1px solid var(--border);box-shadow:var(--shadow-md);padding:1.5rem; }
+    .ai-card-head { display:flex;align-items:center;gap:.6rem;margin-bottom:1rem; }
+    .ai-card-icon { width:38px;height:38px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0; }
+    .ai-card-label { font-size:.88rem;font-weight:800;color:var(--text); }
+    .ai-list { list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:.5rem; }
+    .ai-list li { font-size:.84rem;color:var(--text-3);line-height:1.6;display:flex;gap:.5rem; }
+    .ai-list li::before { content:'•';color:var(--g4);font-weight:900;flex-shrink:0; }
+    .ai-stat-row { display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0; }
+    .ai-stat { display:flex;flex-direction:column;gap:.15rem;background:var(--g10);border-radius:var(--r-md);padding:.6rem 1rem;flex:1;min-width:110px; }
+    .ai-stat-label { font-size:.7rem;color:var(--text-3);font-weight:600;text-transform:uppercase;letter-spacing:.05em; }
+    .ai-stat-val { font-size:.9rem;font-weight:800;color:var(--g1); }
+    .farmer-advice { background:linear-gradient(135deg,var(--g9),#f0fdf4);border:1.5px solid rgba(22,163,74,.2);border-radius:var(--r-xl);padding:1.5rem;margin-bottom:1.5rem;display:flex;gap:1rem;align-items:flex-start; }
+    .ai-badge { display:inline-flex;align-items:center;gap:.4rem;background:linear-gradient(135deg,#4285f4,#34a853);color:#fff;border-radius:50rem;padding:.3rem .9rem;font-size:.75rem;font-weight:800; }
+    .error-box { background:#fee2e2;border:1px solid #fca5a5;border-radius:var(--r-xl);padding:1.5rem;color:#991b1b;text-align:center; }
+    .global-badge { display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,#1a56db,#7e3af2);color:#fff;border-radius:50rem;padding:.4rem 1.1rem;font-size:.8rem;font-weight:800;margin-bottom:1rem; }
+</style>
+
+<a href="/index" class="back-link fade-up"><i class="bi bi-arrow-left"></i> Back to AI Engine</a>
+
+{% if not gemini %}
+<!-- Upload form -->
+<div class="text-center mb-4 fade-up">
+    <div class="global-badge">🌍 Global Plant Scanner</div>
+    <h1 class="section-title">Scan Any Plant 🌿</h1>
+    <p class="section-sub">Upload a leaf from <strong>any plant worldwide</strong> — Gemini AI identifies disease, treatment, and full advice for farmers.</p>
+</div>
+
+{% if error %}
+<div class="error-box fade-up">⚠️ {{ error }}</div>
+{% endif %}
+
+{% if not api_configured %}
+<div class="error-box fade-up" style="background:#fef3c7;border-color:#fcd34d;color:#92400e;">
+    ⚙️ <strong>Setup needed:</strong> Add your <code>GEMINI_API_KEY</code> in Vercel → Project Settings → Environment Variables.
+    <br><br>Get a free key at <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:#92400e;font-weight:700;">aistudio.google.com</a>
+</div>
+{% else %}
+<div class="upload-box fade-up">
+    <div style="font-size:4rem;margin-bottom:1rem;">🌍</div>
+    <p style="font-size:.9rem;color:var(--text-3);margin-bottom:1.5rem;">Supports <strong>10,000+ plant diseases</strong> globally — any crop, any country.</p>
+    <form action="/scan-any" method="POST" enctype="multipart/form-data">
+        <input type="file" id="img-input" name="image" accept="image/*" style="display:none" required>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:.75rem;">
+            <label class="btn-upload-label" for="img-input"><i class="bi bi-image"></i> Choose Leaf Photo</label>
+            <span id="fname" style="font-size:.8rem;color:var(--text-3);">No file chosen</span>
+            <img id="prev" src="#" style="display:none;max-width:200px;border-radius:var(--r-lg);margin:.5rem 0;">
+            <button type="submit" class="btn-submit"><i class="bi bi-send-fill me-2"></i> Analyse with Gemini AI</button>
+        </div>
+    </form>
+</div>
+<script>
+document.getElementById('img-input').addEventListener('change',function(){
+    document.getElementById('fname').textContent = this.files[0]?.name || 'No file chosen';
+    if(this.files[0]){ const r=new FileReader(); r.onload=e=>{ const p=document.getElementById('prev'); p.src=e.target.result; p.style.display='block'; }; r.readAsDataURL(this.files[0]); }
+});
+</script>
+{% endif %}
+
+{% else %}
+<!-- Results -->
+<div class="text-center mb-3 fade-up">
+    <div class="global-badge">🌍 Global Scan Result</div>
+    <h1 class="section-title" style="font-size:clamp(1.4rem,4vw,2rem);">{{ gemini.disease_name }}</h1>
+    {% if img_data_uri %}<img src="{{ img_data_uri }}" class="r-img" alt="Uploaded leaf">{% endif %}
+</div>
+
+<!-- Badges -->
+<div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:1.5rem;" class="fade-up">
+    {% set urg = gemini.get('urgency','') %}
+    {% if 'Immediately' in urg %}<span class="urgency-badge urgency-immediate">🚨 {{ urg }}</span>
+    {% elif '1 Week' in urg %}<span class="urgency-badge urgency-week">⚠️ {{ urg }}</span>
+    {% elif 'Monitor' in urg %}<span class="urgency-badge urgency-monitor">👁️ {{ urg }}</span>
+    {% else %}<span class="urgency-badge urgency-none">✅ {{ urg }}</span>{% endif %}
+
+    {% set sev = gemini.get('severity','') %}
+    {% if sev=='Healthy' %}<span class="severity-badge sev-healthy">🌿 {{ sev }}</span>
+    {% elif sev=='Mild' %}<span class="severity-badge sev-mild">🟡 {{ sev }}</span>
+    {% elif sev=='Moderate' %}<span class="severity-badge sev-moderate">🟠 {{ sev }}</span>
+    {% elif sev=='Severe' %}<span class="severity-badge sev-severe">🔴 {{ sev }}</span>
+    {% elif sev=='Critical' %}<span class="severity-badge sev-critical">🆘 {{ sev }}</span>{% endif %}
+    <span style="font-size:.8rem;color:var(--text-3);font-weight:600;">AI Confidence: <strong style="color:var(--g2)">{{ gemini.get('confidence','') }}</strong></span>
+    <span class="ai-badge">✦ Gemini Vision</span>
+</div>
+
+<!-- Farmer advice -->
+{% if gemini.get('farmer_advice') %}
+<div class="farmer-advice fade-up">
+    <div style="font-size:2.5rem;flex-shrink:0;">👨‍🌾</div>
+    <div style="font-size:.95rem;color:var(--text-2);line-height:1.7;font-weight:500;"><strong>Farmer Advice:</strong><br>{{ gemini.farmer_advice }}</div>
+</div>
+{% endif %}
+
+<!-- Stats -->
+<div class="ai-stat-row fade-up">
+    <div class="ai-stat"><span class="ai-stat-label">Plant</span><span class="ai-stat-val">{{ gemini.get('plant_name','–') }}</span></div>
+    <div class="ai-stat"><span class="ai-stat-label">Yield Loss Risk</span><span class="ai-stat-val" style="font-size:.8rem;color:#dc2626;">{{ gemini.get('yield_loss_estimate','–') }}</span></div>
+    <div class="ai-stat"><span class="ai-stat-label">Recovery Time</span><span class="ai-stat-val" style="font-size:.8rem;">{{ gemini.get('recovery_time','–') }}</span></div>
+    <div class="ai-stat"><span class="ai-stat-label">Spread Risk</span><span class="ai-stat-val" style="font-size:.8rem;color:#d97706;">{{ gemini.get('spread_risk','–') }}</span></div>
+</div>
+
+<!-- Analysis grid -->
+<div class="ai-grid fade-up">
+    {% if gemini.get('symptoms') %}
+    <div class="ai-card">
+        <div class="ai-card-head"><div class="ai-card-icon" style="background:#fef3c7;">🔬</div><span class="ai-card-label">Visible Symptoms</span></div>
+        <ul class="ai-list">{% for s in gemini.symptoms %}<li>{{ s }}</li>{% endfor %}</ul>
+    </div>{% endif %}
+
+    {% if gemini.get('causes') %}
+    <div class="ai-card">
+        <div class="ai-card-head"><div class="ai-card-icon" style="background:#fee2e2;">🦠</div><span class="ai-card-label">Cause</span></div>
+        <p style="font-size:.875rem;color:var(--text-3);line-height:1.7;">{{ gemini.causes }}</p>
+        {% if gemini.get('weather_conditions') %}<p style="font-size:.8rem;color:var(--text-3);margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border);">🌧️ <strong>Favoured by:</strong> {{ gemini.weather_conditions }}</p>{% endif %}
+    </div>{% endif %}
+
+    {% if gemini.get('organic_treatment') %}
+    <div class="ai-card" style="border-top:3px solid #16a34a;">
+        <div class="ai-card-head"><div class="ai-card-icon" style="background:#dcfce7;">🌿</div><span class="ai-card-label">Organic Treatment</span></div>
+        <ul class="ai-list">{% for t in gemini.organic_treatment %}<li>{{ t }}</li>{% endfor %}</ul>
+    </div>{% endif %}
+
+    {% if gemini.get('chemical_treatment') %}
+    <div class="ai-card" style="border-top:3px solid #2563eb;">
+        <div class="ai-card-head"><div class="ai-card-icon" style="background:#dbeafe;">💊</div><span class="ai-card-label">Chemical Treatment</span></div>
+        <ul class="ai-list">{% for t in gemini.chemical_treatment %}<li>{{ t }}</li>{% endfor %}</ul>
+        <p style="font-size:.75rem;color:var(--text-3);margin-top:.75rem;padding-top:.5rem;border-top:1px dashed var(--border);">⚠️ Wear protective gear. Follow label dosage.</p>
+    </div>{% endif %}
+
+    {% if gemini.get('prevention') %}
+    <div class="ai-card">
+        <div class="ai-card-head"><div class="ai-card-icon" style="background:#f3e8ff;">🛡️</div><span class="ai-card-label">Prevention</span></div>
+        <ul class="ai-list">{% for p in gemini.prevention %}<li>{{ p }}</li>{% endfor %}</ul>
+    </div>{% endif %}
+
+    <div class="ai-card">
+        <div class="ai-card-head"><div class="ai-card-icon" style="background:#fef9c3;">💡</div><span class="ai-card-label">Extra Tips</span></div>
+        <ul class="ai-list">
+            {% if gemini.get('soil_tip') %}<li>🌱 <strong>Soil:</strong> {{ gemini.soil_tip }}</li>{% endif %}
+            {% if gemini.get('nearby_crop_risk') %}<li>🌾 <strong>Nearby crops:</strong> {{ gemini.nearby_crop_risk }}</li>{% endif %}
+            {% if gemini.get('best_time_to_treat') %}<li>⏰ <strong>Best time:</strong> {{ gemini.best_time_to_treat }}</li>{% endif %}
+        </ul>
+    </div>
+</div>
+
+<div style="text-align:center;margin-top:2rem;" class="fade-up">
+    <a href="/scan-any" class="btn" style="background:var(--g9);color:var(--g2);border:1.5px solid rgba(22,163,74,.2);border-radius:50rem;padding:.85rem 2rem;font-weight:700;text-decoration:none;">
+        <i class="bi bi-arrow-repeat me-1"></i> Scan Another Plant
+    </a>
+</div>
+{% endif %}
+
+{% endblock body %}

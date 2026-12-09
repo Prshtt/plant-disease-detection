@@ -1,0 +1,390 @@
+<html>
+{% extends 'base.html' %}
+{% block pagetitle %}AI Engine – LeafScan AI{% endblock pagetitle %}
+
+{% block body %}
+<style>
+    .engine-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+        .engine-layout { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (min-width: 1100px) {
+        .engine-layout { grid-template-columns: 1fr 1.2fr 1fr; }
+    }
+
+    .info-card {
+        background: var(--surface);
+        border-radius: var(--r-xl);
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border);
+        padding: 1.75rem 1.5rem;
+        height: 100%;
+    }
+
+    .info-card-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: var(--r-md);
+        background: var(--g9);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+        border: 1px solid rgba(22,163,74,0.15);
+    }
+
+    .info-card h5 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--g1);
+        letter-spacing: -0.02em;
+        margin-bottom: 0.75rem;
+    }
+
+    .info-card p, .info-card li {
+        font-size: 0.875rem;
+        color: var(--text-3);
+        line-height: 1.7;
+    }
+
+    .info-card ol { padding-left: 1.25rem; }
+    .info-card li { margin-bottom: 0.3rem; }
+
+    /* Upload card — centrepiece */
+    .upload-card {
+        background: var(--surface);
+        border-radius: var(--r-xl);
+        box-shadow: var(--shadow-xl);
+        border: 1px solid var(--border);
+        padding: 2.25rem 1.75rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+    }
+
+    .upload-plant-img {
+        width: 90px;
+        height: 90px;
+        object-fit: contain;
+        margin-bottom: 1.25rem;
+        filter: drop-shadow(0 4px 12px rgba(22,163,74,0.2));
+    }
+
+    .upload-title {
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: var(--g1);
+        letter-spacing: -0.03em;
+        text-align: center;
+        margin-bottom: 0.4rem;
+    }
+
+    .upload-sub {
+        font-size: 0.82rem;
+        color: var(--text-3);
+        text-align: center;
+        margin-bottom: 1.75rem;
+        line-height: 1.5;
+    }
+
+    .upload-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+
+    .btn-upload {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        width: 100%;
+        max-width: 280px;
+        background: linear-gradient(135deg, var(--g5), var(--g4));
+        color: #fff;
+        border: none;
+        border-radius: 50rem;
+        padding: 0.85rem 1.5rem;
+        font-weight: 700;
+        font-size: 0.95rem;
+        cursor: pointer;
+        box-shadow: var(--shadow-green);
+        transition: all 0.22s cubic-bezier(0.34,1.56,0.64,1);
+        min-height: 50px;
+    }
+
+    .btn-upload:hover {
+        background: linear-gradient(135deg, var(--g4), var(--g3));
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 10px 36px rgba(22,163,74,0.4);
+    }
+
+    .btn-camera {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        width: 100%;
+        max-width: 280px;
+        background: rgba(22,163,74,0.06);
+        color: var(--g3);
+        border: 1.5px solid rgba(22,163,74,0.2);
+        border-radius: 50rem;
+        padding: 0.85rem 1.5rem;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        min-height: 50px;
+    }
+
+    .btn-camera:hover {
+        background: rgba(22,163,74,0.12);
+        border-color: rgba(22,163,74,0.4);
+        transform: translateY(-1px);
+    }
+
+    .file-name {
+        font-size: 0.8rem;
+        color: var(--text-3);
+        text-align: center;
+    }
+
+    .divider-or {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        width: 100%;
+        max-width: 280px;
+        color: var(--text-3);
+        font-size: 0.75rem;
+        font-weight: 600;
+    }
+
+    .divider-or::before, .divider-or::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+    }
+
+    #camera-container {
+        width: 100%;
+        max-width: 320px;
+        margin: 0.75rem 0;
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        background: #000;
+        display: none;
+    }
+
+    #camera-feed {
+        width: 100%;
+        display: block;
+        border-radius: var(--r-lg);
+    }
+
+    #capture-btn {
+        width: 100%;
+        max-width: 280px;
+        margin-top: 0.6rem;
+        background: var(--g1);
+        color: #fff;
+        border: none;
+        border-radius: 50rem;
+        padding: 0.7rem 1.5rem;
+        font-weight: 700;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+        min-height: 46px;
+    }
+
+    #capture-btn:hover { background: var(--g2); }
+
+    #preview {
+        width: 100%;
+        max-width: 280px;
+        border-radius: var(--r-lg);
+        margin: 0.75rem 0;
+        display: none;
+        box-shadow: var(--shadow-md);
+    }
+
+    .btn-submit {
+        width: 100%;
+        max-width: 280px;
+        background: linear-gradient(135deg, var(--g5), var(--g4));
+        color: #fff;
+        border: none;
+        border-radius: 50rem;
+        padding: 1rem 2rem;
+        font-weight: 800;
+        font-size: 1rem;
+        cursor: pointer;
+        box-shadow: var(--shadow-green);
+        transition: all 0.22s cubic-bezier(0.34,1.56,0.64,1);
+        min-height: 54px;
+        letter-spacing: -0.01em;
+        margin-top: 0.5rem;
+    }
+
+    .btn-submit:hover {
+        background: linear-gradient(135deg, var(--g4), var(--g3));
+        transform: translateY(-2px) scale(1.02);
+        box-shadow: 0 10px 36px rgba(22,163,74,0.4);
+    }
+
+    .btn-submit:active { transform: scale(0.97); }
+</style>
+
+<!-- Heading -->
+<div class="mb-4 fade-up">
+    <div class="section-eyebrow">AI-Powered Analysis</div>
+    <h1 class="section-title">AI Engine 🍀</h1>
+    <p class="section-sub">Upload or capture a leaf photo — results in seconds.</p>
+</div>
+
+<div class="engine-layout">
+
+    <!-- Why detect -->
+    <div class="info-card fade-up">
+        <div class="info-card-icon">🔬</div>
+        <h5>Why Detect Disease?</h5>
+        <p>Plant diseases affect growth and yield. Early, accurate diagnosis helps farmers act fast, save crops, and avoid wasting money on wrong treatments. Without proper identification, disease control can be a waste of time and money.</p>
+    </div>
+
+    <!-- Upload card -->
+    <div class="upload-card fade-up">
+        <div class="upload-plant-img" style="width:90px;height:90px;background:linear-gradient(135deg,#dcfce7,#bbf7d0);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:3rem;filter:drop-shadow(0 4px 12px rgba(22,163,74,0.25));">🌿</div>
+        <div class="upload-title">Scan Your Leaf</div>
+        <p class="upload-sub">Upload a photo or use your camera. Our AI will detect the disease instantly.</p>
+
+        <form action="/submit" method="POST" enctype="multipart/form-data" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:0.75rem;">
+            <input type="file" id="actual-btn" name="image" accept="image/*">
+
+            <div class="upload-actions">
+                <label class="btn-upload" for="actual-btn">
+                    <i class="bi bi-image"></i> Choose Photo
+                </label>
+
+                <div class="divider-or">or</div>
+
+                <div class="btn-camera" id="camera-btn">
+                    <i class="bi bi-camera-fill"></i> Open Camera
+                </div>
+
+                <span class="file-name" id="file-chosen">No file chosen</span>
+            </div>
+
+            <div id="camera-container">
+                <video id="camera-feed" autoplay playsinline></video>
+            </div>
+            <button type="button" id="capture-btn" style="display:none;">
+                <i class="bi bi-camera-fill me-1"></i> Capture Photo
+            </button>
+
+            <img id="preview" src="#" alt="Preview">
+
+            <button type="submit" class="btn-submit">
+                <i class="bi bi-send-fill me-2"></i> Analyse Now
+            </button>
+        </form>
+    </div>
+
+    <!-- Prevention -->
+    <div class="info-card fade-up">
+        <div class="info-card-icon">🛡️</div>
+        <h5>Prevention Tips</h5>
+        <ol>
+            <li>Follow good sanitation practices</li>
+            <li>Fertilize to keep plants healthy</li>
+            <li>Inspect plants before bringing home</li>
+            <li>Allow soil to warm before planting</li>
+            <li>Rotate crops each season</li>
+            <li>Provide good air circulation</li>
+            <li>Remove diseased stems &amp; foliage</li>
+        </ol>
+        <a target="_blank" href="https://www.thespruce.com/prevent-plant-diseases-in-your-garden-2539511"
+           class="chip chip-green" style="text-decoration:none; margin-top:1rem; display:inline-flex;">
+            More Info <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
+
+</div>
+
+<script>
+    const actualBtn = document.getElementById('actual-btn');
+    const fileChosen = document.getElementById('file-chosen');
+    const cameraBtn = document.getElementById('camera-btn');
+    const cameraContainer = document.getElementById('camera-container');
+    const captureBtn = document.getElementById('capture-btn');
+    const preview = document.getElementById('preview');
+    let capturedFile = null;
+
+    actualBtn.addEventListener('change', function () {
+        fileChosen.textContent = this.files[0] ? this.files[0].name : 'No file chosen';
+        if (this.files[0]) {
+            const reader = new FileReader();
+            reader.onload = e => { preview.src = e.target.result; preview.style.display = 'block'; };
+            reader.readAsDataURL(this.files[0]);
+        }
+    });
+
+    cameraBtn.addEventListener('click', async function () {
+        cameraContainer.style.display = 'block';
+        captureBtn.style.display = 'flex';
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+            document.getElementById('camera-feed').srcObject = stream;
+        } catch (err) {
+            alert('Camera not available. Please upload a photo.');
+            cameraContainer.style.display = 'none';
+            captureBtn.style.display = 'none';
+        }
+    });
+
+    captureBtn.addEventListener('click', function () {
+        const video = document.getElementById('camera-feed');
+        const canvas = document.createElement('canvas');
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        canvas.getContext('2d').drawImage(video, 0, 0);
+        const dataUrl = canvas.toDataURL('image/jpeg');
+
+        const blob = dataURItoBlob(dataUrl);
+        capturedFile = new File([blob], 'camera_image.jpg', { type: 'image/jpeg' });
+        const dt = new DataTransfer();
+        dt.items.add(capturedFile);
+        actualBtn.files = dt.files;
+
+        fileChosen.textContent = capturedFile.name;
+        preview.src = dataUrl;
+        preview.style.display = 'block';
+
+        cameraContainer.style.display = 'none';
+        captureBtn.style.display = 'none';
+        if (video.srcObject) video.srcObject.getTracks().forEach(t => t.stop());
+    });
+
+    function dataURItoBlob(dataURI) {
+        const b = atob(dataURI.split(',')[1]);
+        const ab = new ArrayBuffer(b.length);
+        const ia = new Uint8Array(ab);
+        for (let i = 0; i < b.length; i++) ia[i] = b.charCodeAt(i);
+        return new Blob([ia], { type: 'image/jpeg' });
+    }
+</script>
+
+{% endblock body %}
