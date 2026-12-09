@@ -358,7 +358,7 @@ async function aiSearch() {
         const resp = await fetch('/api/ask', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({query: q})});
         const data = await resp.json();
         if (data.error) { box.innerHTML = `<p style="color:#991b1b;font-size:.88rem;">⚠️ ${data.error}</p>`; return; }
-        let html = `<span style="display:inline-flex;align-items:center;gap:.35rem;background:linear-gradient(135deg,#4285f4,#34a853);color:#fff;border-radius:50rem;padding:.22rem .7rem;font-size:.7rem;font-weight:800;margin-bottom:.7rem;">✦ LeafScan AI</span>`;
+        let html = `<span style="display:inline-flex;align-items:center;gap:.35rem;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;border-radius:50rem;padding:.22rem .7rem;font-size:.7rem;font-weight:800;margin-bottom:.7rem;">✦ LeafScan AI</span>`;
         if (data.answer) html += `<p style="font-size:.88rem;color:#374151;line-height:1.75;margin-bottom:.85rem;">${data.answer}</p>`;
         if (data.farmer_advice) html += `<div style="background:#f0fdf4;border:1px solid rgba(22,163,74,.2);border-radius:.85rem;padding:.85rem;display:flex;gap:.5rem;margin-bottom:.7rem;"><span>👨‍🌾</span><p style="font-size:.82rem;color:#374151;line-height:1.6;margin:0;">${data.farmer_advice}</p></div>`;
         if (data.quick_tips && data.quick_tips.length) {
