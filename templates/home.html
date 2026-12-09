@@ -236,6 +236,17 @@
             <i class="bi bi-shop-window"></i> <span data-t="btn_supp">Supplements</span>
         </a>
     </div>
+
+    <!-- Gemini AI inline search -->
+    <div style="max-width:580px;margin:2rem auto 0;" class="fade-up">
+        <div style="display:flex;gap:.4rem;background:var(--surface);border:2px solid rgba(22,163,74,.2);border-radius:50rem;padding:.35rem .35rem .35rem 1.1rem;box-shadow:var(--shadow-lg);" id="home-search-box">
+            <input type="text" id="home-query" placeholder="🌿 Ask AI — tomato blight, rice blast, wheat rust..." style="flex:1;border:none;background:transparent;font-size:.9rem;color:var(--text);outline:none;font-family:inherit;" autocomplete="off">
+            <button onclick="homeAsk()" style="background:linear-gradient(135deg,var(--g5),var(--g4));color:#fff;border:none;border-radius:50rem;padding:.65rem 1.25rem;font-weight:800;font-size:.85rem;cursor:pointer;white-space:nowrap;">
+                <i class="bi bi-stars"></i> Ask AI
+            </button>
+        </div>
+        <div id="home-ai-result" style="display:none;margin-top:1rem;background:var(--surface);border-radius:var(--r-xl);box-shadow:var(--shadow-md);border:1px solid var(--border);padding:1.5rem;text-align:left;"></div>
+    </div>
 </div>
 
 <!-- Stats -->
@@ -428,4 +439,29 @@
     }
 </style>
 
+<script>
+async function homeAsk() {
+    const q = document.getElementById('home-query').value.trim();
+    if (!q) return;
+    const box = document.getElementById('home-ai-result');
+    box.style.display = 'block';
+    box.innerHTML = '<div style="text-align:center;padding:1rem;"><div style="width:30px;height:30px;border:3px solid #bbf7d0;border-top-color:#16a34a;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto .75rem;"></div><span style="font-size:.85rem;color:#6b7280;">Gemini AI is thinking...</span></div>';
+    try {
+        const resp = await fetch('/api/ask', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({query: q})});
+        const data = await resp.json();
+        if (data.error) { box.innerHTML = `<p style="color:#991b1b;font-size:.9rem;">⚠️ ${data.error}</p>`; return; }
+        let html = `<div style="display:inline-flex;align-items:center;gap:.4rem;background:linear-gradient(135deg,#4285f4,#34a853);color:#fff;border-radius:50rem;padding:.25rem .75rem;font-size:.72rem;font-weight:800;margin-bottom:.75rem;">✦ Gemini AI</div>`;
+        if (data.answer) html += `<p style="font-size:.9rem;color:#374151;line-height:1.75;margin-bottom:1rem;">${data.answer}</p>`;
+        if (data.farmer_advice) html += `<div style="background:linear-gradient(135deg,#dcfce7,#f0fdf4);border:1px solid rgba(22,163,74,.2);border-radius:1rem;padding:1rem;display:flex;gap:.6rem;align-items:flex-start;margin-bottom:.75rem;"><span style="font-size:1.5rem;">👨‍🌾</span><p style="font-size:.85rem;color:#374151;line-height:1.65;margin:0;">${data.farmer_advice}</p></div>`;
+        if (data.quick_tips && data.quick_tips.length) {
+            html += `<p style="font-size:.78rem;font-weight:800;color:#14532d;margin-bottom:.5rem;">💡 Quick Tips</p><ul style="list-style:none;padding:0;margin:0 0 .5rem;display:flex;flex-direction:column;gap:.35rem;">`;
+            data.quick_tips.forEach(t => html += `<li style="font-size:.82rem;color:#6b7280;display:flex;gap:.4rem;"><span style="color:#16a34a;font-weight:900;">•</span>${t}</li>`);
+            html += `</ul>`;
+        }
+        html += `<a href="/ask?q=${encodeURIComponent(q)}" style="display:inline-flex;align-items:center;gap:.35rem;background:var(--g9);color:var(--g2);border:1px solid rgba(22,163,74,.2);border-radius:50rem;padding:.45rem 1rem;font-size:.78rem;font-weight:700;text-decoration:none;margin-top:.5rem;">Full Analysis <i class="bi bi-arrow-right"></i></a>`;
+        box.innerHTML = html;
+    } catch(e) { box.innerHTML = `<p style="color:#991b1b;font-size:.9rem;">⚠️ Request failed. Please try again.</p>`; }
+}
+document.getElementById('home-query').addEventListener('keydown', e => { if(e.key==='Enter') homeAsk(); });
+</script>
 {% endblock body %}
