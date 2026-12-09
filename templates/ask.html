@@ -39,17 +39,17 @@
 
 <!-- Heading -->
 <div class="ask-hero fade-up">
-    <div class="section-eyebrow">AI Text Search</div>
-    <h1 class="section-title">Ask AI About Any Plant 🤖</h1>
-    <p class="section-sub">Type any plant disease or farming question — AI answers instantly.</p>
+    <div class="section-eyebrow" data-t="ask_eyebrow">AI Text Search</div>
+    <h1 class="section-title" data-t="ask_title">Ask AI About Any Plant 🤖</h1>
+    <p class="section-sub" data-t="ask_sub">Type any plant disease or farming question — AI answers instantly.</p>
 </div>
 
 <!-- Search box -->
 <div class="search-wrap fade-up">
     <form method="POST" action="/ask" id="ask-form">
         <div class="search-box">
-            <input type="text" name="query" id="query-input" placeholder="e.g. tomato blight treatment, rice blast disease, wheat rust..." value="{{ query }}" autocomplete="off" required>
-            <button type="submit" class="btn-ask"><i class="bi bi-stars me-1"></i> Ask AI</button>
+            <input type="text" name="query" id="query-input" data-t-placeholder="ask_placeholder" placeholder="e.g. tomato blight treatment, rice blast disease, wheat rust..." value="{{ query }}" autocomplete="off" required>
+            <button type="submit" class="btn-ask"><i class="bi bi-stars me-1"></i> <span data-t="ask_btn">Ask AI</span></button>
         </div>
     </form>
     <div class="suggestions">
@@ -66,7 +66,7 @@
 
 <div class="loading" id="loading">
     <div class="spinner"></div>
-    <p style="color:var(--text-3);font-size:.9rem;">AI is analyzing...</p>
+    <p style="color:var(--text-3);font-size:.9rem;" data-t="ask_loading">AI is analyzing...</p>
 </div>
 
 {% if error %}
@@ -96,30 +96,30 @@
     {% if result.get('farmer_advice') %}
     <div class="farmer-box">
         <span style="font-size:2rem;flex-shrink:0;">👨‍🌾</span>
-        <div style="font-size:.9rem;color:var(--text-2);line-height:1.7;"><strong>Farmer Advice:</strong><br>{{ result.farmer_advice }}</div>
+        <div style="font-size:.9rem;color:var(--text-2);line-height:1.7;"><strong data-t="ask_farmer_lbl">Farmer Advice:</strong><br>{{ result.farmer_advice }}</div>
     </div>
     {% endif %}
 
     <div class="tip-grid">
         {% if result.get('quick_tips') and result.quick_tips %}
         <div class="tip-card">
-            <div class="tip-card-head">💡 Quick Tips</div>
+            <div class="tip-card-head">💡 <span data-t="ask_tips_lbl">Quick Tips</span></div>
             <ul class="tip-list">{% for t in result.quick_tips %}<li>{{ t }}</li>{% endfor %}</ul>
         </div>{% endif %}
         {% if result.get('organic_treatment') and result.organic_treatment %}
         <div class="tip-card" style="border-top:3px solid #16a34a;">
-            <div class="tip-card-head">🌿 Organic Treatment</div>
+            <div class="tip-card-head">🌿 <span data-t="ask_organic_lbl">Organic Treatment</span></div>
             <ul class="tip-list">{% for t in result.organic_treatment %}<li>{{ t }}</li>{% endfor %}</ul>
         </div>{% endif %}
         {% if result.get('chemical_treatment') and result.chemical_treatment %}
         <div class="tip-card" style="border-top:3px solid #2563eb;">
-            <div class="tip-card-head">💊 Chemical Treatment</div>
+            <div class="tip-card-head">💊 <span data-t="ask_chemical_lbl">Chemical Treatment</span></div>
             <ul class="tip-list">{% for t in result.chemical_treatment %}<li>{{ t }}</li>{% endfor %}</ul>
             <p style="font-size:.72rem;color:var(--text-3);margin-top:.5rem;">⚠️ Follow label dosage. Wear protective gear.</p>
         </div>{% endif %}
         {% if result.get('prevention') and result.prevention %}
         <div class="tip-card">
-            <div class="tip-card-head">🛡️ Prevention</div>
+            <div class="tip-card-head">🛡️ <span data-t="ask_prevention_lbl">Prevention</span></div>
             <ul class="tip-list">{% for p in result.prevention %}<li>{{ p }}</li>{% endfor %}</ul>
         </div>{% endif %}
     </div>
@@ -127,10 +127,10 @@
 
 <div style="text-align:center;margin-top:1rem;" class="fade-up">
     <a href="/ask" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--g9);color:var(--g2);border:1px solid rgba(22,163,74,.2);border-radius:50rem;padding:.7rem 1.5rem;font-weight:700;text-decoration:none;font-size:.88rem;">
-        <i class="bi bi-arrow-repeat"></i> Ask Another Question
+        <i class="bi bi-arrow-repeat"></i> <span data-t="ask_another">Ask Another Question</span>
     </a>
     <a href="/index" style="display:inline-flex;align-items:center;gap:.4rem;background:linear-gradient(135deg,var(--g5),var(--g4));color:#fff;border-radius:50rem;padding:.7rem 1.5rem;font-weight:700;text-decoration:none;font-size:.88rem;margin-left:.5rem;box-shadow:var(--shadow-green);">
-        <i class="bi bi-camera-fill"></i> Scan a Leaf
+        <i class="bi bi-camera-fill"></i> <span data-t="ask_scan_leaf">Scan a Leaf</span>
     </a>
 </div>
 {% endif %}

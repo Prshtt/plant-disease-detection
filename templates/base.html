@@ -459,6 +459,38 @@
         /* ─── Selection ─── */
         ::selection { background: rgba(74,222,128,0.3); color: var(--g1); }
 
+        /* ─── Special nav pills ─── */
+        .nav-pill-green {
+            background: rgba(22,163,74,0.15) !important;
+            border: 1px solid rgba(22,163,74,0.35) !important;
+            color: #4ade80 !important;
+            border-radius: 50rem !important;
+            padding: .4rem .95rem !important;
+        }
+        .nav-pill-green:hover {
+            background: rgba(22,163,74,0.28) !important;
+            color: #fff !important;
+        }
+        .nav-pill-purple {
+            background: rgba(126,58,242,0.15) !important;
+            border: 1px solid rgba(126,58,242,0.35) !important;
+            color: #a78bfa !important;
+            border-radius: 50rem !important;
+            padding: .4rem .95rem !important;
+        }
+        .nav-pill-purple:hover {
+            background: rgba(126,58,242,0.28) !important;
+            color: #fff !important;
+        }
+        .nav-pill-ghost {
+            border: 1px solid rgba(255,255,255,0.12) !important;
+            border-radius: 50rem !important;
+            padding: .4rem .95rem !important;
+        }
+        .nav-pill-ghost:hover {
+            background: rgba(255,255,255,0.1) !important;
+        }
+
         /* ─── Language switcher ─── */
         .lang-btn {
             display: flex;
@@ -538,17 +570,17 @@
                         <a class="nav-link" href="/market"><i class="bi bi-shop-window"></i> <span data-t="nav_supp">Supplements</span></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/ask" style="background:var(--g9);border:1px solid rgba(22,163,74,.25);border-radius:50rem;padding:.35rem .9rem;"><i class="bi bi-stars"></i> <span>Ask AI</span></a>
+                        <a class="nav-link nav-pill-green" href="/ask"><i class="bi bi-stars"></i> <span data-t="nav_ask">Ask AI</span></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/scan-any" style="background:linear-gradient(135deg,#1a56db22,#7e3af222);border:1px solid #7e3af244;border-radius:50rem;padding:.35rem .9rem;"><i class="bi bi-globe2"></i> <span>Global Scan</span></a>
+                        <a class="nav-link nav-pill-purple" href="/scan-any"><i class="bi bi-globe2"></i> <span data-t="nav_scan">Global Scan</span></a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="/contact"><i class="bi bi-person-circle"></i> <span data-t="nav_dev">Developer</span></a>
+                        <a class="nav-link nav-pill-ghost" href="/contact"><i class="bi bi-person-circle"></i> <span data-t="nav_dev">Developer</span></a>
                     </li>
                     <li class="nav-item lang-wrap">
                         <button class="lang-btn" id="langToggle" onclick="toggleLang(event)">
-                            🌐 <span id="currentLang">EN</span> <i class="bi bi-chevron-down" style="font-size:.65rem;"></i>
+                            <i class="bi bi-translate"></i> <span id="currentLang">EN</span> <i class="bi bi-chevron-down" style="font-size:.6rem;opacity:.7;"></i>
                         </button>
                         <div class="lang-dropdown" id="langMenu">
                             <div class="lang-option active" onclick="setLang('en')"><span class="lang-native">A</span> English</div>
@@ -671,7 +703,10 @@
         // ── Translations ──────────────────────────────────────────────
         const T = {
             en: {
-                nav_home:'Home', nav_ai:'AI Engine', nav_supp:'Supplements', nav_dev:'Developer',
+                nav_home:'Home', nav_ai:'AI Engine', nav_supp:'Supplements', nav_dev:'Developer', nav_ask:'Ask AI', nav_scan:'Global Scan',
+                ask_eyebrow:'AI Text Search', ask_title:'Ask AI About Any Plant 🤖', ask_sub:'Type any plant disease or farming question — AI answers instantly.', ask_btn:'Ask AI', ask_placeholder:'e.g. tomato blight treatment, rice blast disease, wheat rust...', ask_loading:'AI is analyzing...', ask_another:'Ask Another Question', ask_scan_leaf:'Scan a Leaf', ask_farmer_lbl:'Farmer Advice:', ask_tips_lbl:'Quick Tips', ask_organic_lbl:'Organic Treatment', ask_chemical_lbl:'Chemical Treatment', ask_prevention_lbl:'Prevention',
+                scan_badge:'🌍 Global Plant Scanner', scan_title:'Scan Any Plant 🌿', scan_sub:'Upload a leaf from <strong>any plant worldwide</strong> — AI identifies disease, treatment, and full advice for farmers.', scan_choose:'Choose Leaf Photo', scan_no_file:'No file chosen', scan_analyse:'Analyse with AI', scan_back:'Back to AI Engine', scan_global_note:'Supports 10,000+ plant diseases globally — any crop, any country.',
+                res_farmer_lbl:'Farmer Advice:', res_organic:'Organic Treatment', res_chemical:'Chemical Treatment', res_prevention:'Prevention', res_symptoms:'Symptoms', res_chem_warn:'⚠️ Follow label dosage. Wear protective gear.',
                 hero_chip:'Built for Farmers · Free Always',
                 hero_title1:'Detect Plant', hero_title2:'Disease Instantly',
                 hero_sub:'We built this for farmers — the people who wake up before sunrise, battle the weather, and feed the world. Now AI is in your hands. Free. Always.',
@@ -694,7 +729,10 @@
                 ig_float_label:'Follow for free AI 🌿'
             },
             mr: {
-                nav_home:'मुख्यपृष्ठ', nav_ai:'AI इंजिन', nav_supp:'खते व औषधे', nav_dev:'विकसक',
+                nav_home:'मुख्यपृष्ठ', nav_ai:'AI इंजिन', nav_supp:'खते व औषधे', nav_dev:'विकसक', nav_ask:'AI ला विचारा', nav_scan:'जागतिक स्कॅन',
+                ask_eyebrow:'AI मजकूर शोध', ask_title:'कोणत्याही वनस्पतीबद्दल AI ला विचारा 🤖', ask_sub:'कोणताही वनस्पती रोग किंवा शेती प्रश्न टाइप करा — AI लगेच उत्तर देतो.', ask_btn:'विचारा', ask_placeholder:'उदा. टोमॅटो बुरशी उपाय, भात करपा...', ask_loading:'AI विश्लेषण करत आहे...', ask_another:'आणखी प्रश्न विचारा', ask_scan_leaf:'पान स्कॅन करा', ask_farmer_lbl:'शेतकरी सल्ला:', ask_tips_lbl:'त्वरित टिप्स', ask_organic_lbl:'सेंद्रिय उपाय', ask_chemical_lbl:'रासायनिक उपाय', ask_prevention_lbl:'प्रतिबंध',
+                scan_badge:'🌍 जागतिक वनस्पती स्कॅनर', scan_title:'कोणतेही पान स्कॅन करा 🌿', scan_sub:'जगातील <strong>कोणत्याही वनस्पतीचे</strong> पान अपलोड करा — AI रोग, उपाय आणि संपूर्ण सल्ला देतो.', scan_choose:'पानाचा फोटो निवडा', scan_no_file:'फाइल निवडलेली नाही', scan_analyse:'AI ने विश्लेषण करा', scan_back:'AI इंजिनवर परत', scan_global_note:'जागतिक स्तरावर १०,०००+ वनस्पती रोग — कोणते पीक, कोणताही देश.',
+                res_farmer_lbl:'शेतकरी सल्ला:', res_organic:'सेंद्रिय उपाय', res_chemical:'रासायनिक उपाय', res_prevention:'प्रतिबंध', res_symptoms:'लक्षणे', res_chem_warn:'⚠️ लेबलवरील डोस पाळा. संरक्षक उपकरणे घाला.',
                 hero_chip:'शेतकऱ्यांसाठी बनवले · नेहमी मोफत',
                 hero_title1:'वनस्पती रोग', hero_title2:'तात्काळ ओळखा',
                 hero_sub:'हे आम्ही शेतकऱ्यांसाठी बनवले आहे — जे पहाटे उठतात, निसर्गाशी झुंजतात आणि जगाला अन्न देतात. आता AI तुमच्या हातात आहे. मोफत. नेहमीच.',
@@ -717,7 +755,10 @@
                 ig_float_label:'मोफत AI साठी फॉलो करा 🌿'
             },
             hi: {
-                nav_home:'होम', nav_ai:'AI इंजन', nav_supp:'सप्लीमेंट्स', nav_dev:'डेवलपर',
+                nav_home:'होम', nav_ai:'AI इंजन', nav_supp:'सप्लीमेंट्स', nav_dev:'डेवलपर', nav_ask:'AI से पूछें', nav_scan:'ग्लोबल स्कैन',
+                ask_eyebrow:'AI टेक्स्ट सर्च', ask_title:'किसी भी पौधे के बारे में AI से पूछें 🤖', ask_sub:'कोई भी पौधे की बीमारी या खेती का सवाल टाइप करें — AI तुरंत जवाब देगा.', ask_btn:'पूछें', ask_placeholder:'जैसे टमाटर झुलसा उपाय, धान का ब्लास्ट...', ask_loading:'AI विश्लेषण कर रहा है...', ask_another:'एक और सवाल पूछें', ask_scan_leaf:'पत्ती स्कैन करें', ask_farmer_lbl:'किसान सलाह:', ask_tips_lbl:'त्वरित टिप्स', ask_organic_lbl:'जैविक उपाय', ask_chemical_lbl:'रासायनिक उपाय', ask_prevention_lbl:'रोकथाम',
+                scan_badge:'🌍 ग्लोबल प्लांट स्कैनर', scan_title:'कोई भी पौधा स्कैन करें 🌿', scan_sub:'दुनिया के <strong>किसी भी पौधे</strong> की पत्ती अपलोड करें — AI बीमारी, उपाय और पूरी सलाह देगा.', scan_choose:'पत्ती का फोटो चुनें', scan_no_file:'कोई फ़ाइल नहीं चुनी', scan_analyse:'AI से विश्लेषण करें', scan_back:'AI इंजन पर वापस', scan_global_note:'10,000+ पौधों की बीमारियाँ — कोई भी फसल, कोई भी देश.',
+                res_farmer_lbl:'किसान सलाह:', res_organic:'जैविक उपाय', res_chemical:'रासायनिक उपाय', res_prevention:'रोकथाम', res_symptoms:'लक्षण', res_chem_warn:'⚠️ लेबल की खुराक का पालन करें। सुरक्षा उपकरण पहनें।',
                 hero_chip:'किसानों के लिए बना · हमेशा मुफ़्त',
                 hero_title1:'पौधों की बीमारी', hero_title2:'तुरंत पहचानें',
                 hero_sub:'हमने यह किसानों के लिए बनाया है — जो भोर से पहले उठते हैं, मौसम से लड़ते हैं और दुनिया का पेट भरते हैं। अब AI आपके हाथ में है। मुफ़्त। हमेशा।',
@@ -740,7 +781,10 @@
                 ig_float_label:'मुफ़्त AI के लिए फॉलो करें 🌿'
             },
             ta: {
-                nav_home:'முகப்பு', nav_ai:'AI இயந்திரம்', nav_supp:'மருந்துகள்', nav_dev:'டெவலப்பர்',
+                nav_home:'முகப்பு', nav_ai:'AI இயந்திரம்', nav_supp:'மருந்துகள்', nav_dev:'டெவலப்பர்', nav_ask:'AI கேளுங்கள்', nav_scan:'உலகளாவிய ஸ்கேன்',
+                ask_eyebrow:'AI உரை தேடல்', ask_title:'எந்த தாவரத்தையும் AI ஐ கேளுங்கள் 🤖', ask_sub:'தாவர நோய் அல்லது விவசாய கேள்வியை தட்டச்சு செய்யுங்கள் — AI உடனே பதிலளிக்கும்.', ask_btn:'கேளுங்கள்', ask_placeholder:'எ.கா. தக்காளி தீக்காயம் சிகிச்சை...', ask_loading:'AI பகுப்பாய்வு செய்கிறது...', ask_another:'மற்றொரு கேள்வி கேளுங்கள்', ask_scan_leaf:'இலையை ஸ்கேன் செய்யுங்கள்', ask_farmer_lbl:'விவசாயி ஆலோசனை:', ask_tips_lbl:'விரைவு குறிப்புகள்', ask_organic_lbl:'இயற்கை சிகிச்சை', ask_chemical_lbl:'வேதியியல் சிகிச்சை', ask_prevention_lbl:'தடுப்பு',
+                scan_badge:'🌍 உலகளாவிய தாவர ஸ்கேனர்', scan_title:'எந்த தாவரத்தையும் ஸ்கேன் செய்யுங்கள் 🌿', scan_sub:'உலகில் <strong>எந்த தாவரத்தின்</strong> இலையையும் பதிவேற்றுங்கள்.', scan_choose:'இலை புகைப்படம் தேர்வு', scan_no_file:'கோப்பு தேர்வு இல்லை', scan_analyse:'AI உடன் பகுப்பாய்வு', scan_back:'AI இயந்திரத்திற்கு திரும்பு', scan_global_note:'10,000+ தாவர நோய்கள் — எந்த பயிர், எந்த நாடு.',
+                res_farmer_lbl:'விவசாயி ஆலோசனை:', res_organic:'இயற்கை சிகிச்சை', res_chemical:'வேதியியல் சிகிச்சை', res_prevention:'தடுப்பு', res_symptoms:'அறிகுறிகள்', res_chem_warn:'⚠️ லேபிள் அளவை பின்பற்றுங்கள். பாதுகாப்பு உபகரணங்கள் அணியுங்கள்.',
                 hero_chip:'விவசாயிகளுக்காக · எப்போதும் இலவசம்',
                 hero_title1:'தாவர நோயை', hero_title2:'உடனே கண்டுபிடி',
                 hero_sub:'நாங்கள் இதை விவசாயிகளுக்காக உருவாக்கினோம். இப்போது AI உங்கள் கையில் உள்ளது. இலவசம். எப்போதும்.',
@@ -763,7 +807,10 @@
                 ig_float_label:'இலவச AI க்கு follow செய்யுங்கள் 🌿'
             },
             te: {
-                nav_home:'హోమ్', nav_ai:'AI ఇంజిన్', nav_supp:'సప్లిమెంట్స్', nav_dev:'డెవలపర్',
+                nav_home:'హోమ్', nav_ai:'AI ఇంజిన్', nav_supp:'సప్లిమెంట్స్', nav_dev:'డెవలపర్', nav_ask:'AI అడగండి', nav_scan:'గ్లోబల్ స్కాన్',
+                ask_eyebrow:'AI టెక్స్ట్ సెర్చ్', ask_title:'ఏ మొక్క గురించైనా AI ని అడగండి 🤖', ask_sub:'మొక్క వ్యాధి లేదా వ్యవసాయ ప్రశ్న టైప్ చేయండి — AI వెంటనే సమాధానమిస్తుంది.', ask_btn:'అడగండి', ask_placeholder:'ఉదా. టమాటో తెగులు చికిత్స...', ask_loading:'AI విశ్లేషిస్తోంది...', ask_another:'మరో ప్రశ్న అడగండి', ask_scan_leaf:'ఆకు స్కాన్ చేయండి', ask_farmer_lbl:'రైతు సలహా:', ask_tips_lbl:'త్వరిత చిట్కాలు', ask_organic_lbl:'సేంద్రీయ చికిత్స', ask_chemical_lbl:'రసాయన చికిత్స', ask_prevention_lbl:'నివారణ',
+                scan_badge:'🌍 గ్లోబల్ ప్లాంట్ స్కానర్', scan_title:'ఏ మొక్కనైనా స్కాన్ చేయండి 🌿', scan_sub:'ప్రపంచంలో <strong>ఏ మొక్క</strong> ఆకునైనా అప్‌లోడ్ చేయండి.', scan_choose:'ఆకు ఫోటో ఎంచుకోండి', scan_no_file:'ఫైల్ ఎంచుకోలేదు', scan_analyse:'AI తో విశ్లేషించండి', scan_back:'AI ఇంజిన్‌కి వెనక్కి', scan_global_note:'10,000+ మొక్క వ్యాధులు — ఏ పంట, ఏ దేశం.',
+                res_farmer_lbl:'రైతు సలహా:', res_organic:'సేంద్రీయ చికిత్స', res_chemical:'రసాయన చికిత్స', res_prevention:'నివారణ', res_symptoms:'లక్షణాలు', res_chem_warn:'⚠️ లేబుల్ మోతాదు పాటించండి. భద్రతా పరికరాలు ధరించండి.',
                 hero_chip:'రైతుల కోసం · ఎప్పుడూ ఉచితం',
                 hero_title1:'మొక్క వ్యాధిని', hero_title2:'వెంటనే గుర్తించండి',
                 hero_sub:'మేము దీన్ని రైతుల కోసం నిర్మించాము. ఇప్పుడు AI మీ చేతిలో ఉంది. ఉచితం. ఎప్పుడూ.',
@@ -786,7 +833,10 @@
                 ig_float_label:'ఉచిత AI కోసం follow చేయండి 🌿'
             },
             kn: {
-                nav_home:'ಮುಖಪುಟ', nav_ai:'AI ಎಂಜಿನ್', nav_supp:'ಸಪ್ಲಿಮೆಂಟ್ಸ್', nav_dev:'ಡೆವಲಪರ್',
+                nav_home:'ಮುಖಪುಟ', nav_ai:'AI ಎಂಜಿನ್', nav_supp:'ಸಪ್ಲಿಮೆಂಟ್ಸ್', nav_dev:'ಡೆವಲಪರ್', nav_ask:'AI ಕೇಳಿ', nav_scan:'ಗ್ಲೋಬಲ್ ಸ್ಕ್ಯಾನ್',
+                ask_eyebrow:'AI ಪಠ್ಯ ಹುಡುಕಾಟ', ask_title:'ಯಾವುದೇ ಸಸ್ಯದ ಬಗ್ಗೆ AI ಕೇಳಿ 🤖', ask_sub:'ಸಸ್ಯ ರೋಗ ಅಥವಾ ಕೃಷಿ ಪ್ರಶ್ನೆ ಟೈಪ್ ಮಾಡಿ — AI ತಕ್ಷಣ ಉತ್ತರಿಸುತ್ತದೆ.', ask_btn:'ಕೇಳಿ', ask_placeholder:'ಉದಾ. ಟೊಮ್ಯಾಟೋ ರೋಗ ಚಿಕಿತ್ಸೆ...', ask_loading:'AI ವಿಶ್ಲೇಷಿಸುತ್ತಿದೆ...', ask_another:'ಮತ್ತೊಂದು ಪ್ರಶ್ನೆ ಕೇಳಿ', ask_scan_leaf:'ಎಲೆ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ', ask_farmer_lbl:'ರೈತ ಸಲಹೆ:', ask_tips_lbl:'ತ್ವರಿತ ಸಲಹೆಗಳು', ask_organic_lbl:'ಸಾವಯವ ಚಿಕಿತ್ಸೆ', ask_chemical_lbl:'ರಾಸಾಯನಿಕ ಚಿಕಿತ್ಸೆ', ask_prevention_lbl:'ತಡೆಗಟ್ಟುವಿಕೆ',
+                scan_badge:'🌍 ಗ್ಲೋಬಲ್ ಪ್ಲಾಂಟ್ ಸ್ಕ್ಯಾನರ್', scan_title:'ಯಾವುದೇ ಸಸ್ಯ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ 🌿', scan_sub:'ಪ್ರಪಂಚದ <strong>ಯಾವುದೇ ಸಸ್ಯದ</strong> ಎಲೆ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ.', scan_choose:'ಎಲೆ ಫೋಟೋ ಆಯ್ಕೆ', scan_no_file:'ಫೈಲ್ ಆಯ್ಕೆ ಮಾಡಿಲ್ಲ', scan_analyse:'AI ನಿಂದ ವಿಶ್ಲೇಷಣೆ', scan_back:'AI ಎಂಜಿನ್‌ಗೆ ಹಿಂತಿರುಗಿ', scan_global_note:'10,000+ ಸಸ್ಯ ರೋಗಗಳು — ಯಾವ ಬೆಳೆ, ಯಾವ ದೇಶ.',
+                res_farmer_lbl:'ರೈತ ಸಲಹೆ:', res_organic:'ಸಾವಯವ ಚಿಕಿತ್ಸೆ', res_chemical:'ರಾಸಾಯನಿಕ ಚಿಕಿತ್ಸೆ', res_prevention:'ತಡೆಗಟ್ಟುವಿಕೆ', res_symptoms:'ಲಕ್ಷಣಗಳು', res_chem_warn:'⚠️ ಲೇಬಲ್ ಪ್ರಮಾಣ ಪಾಲಿಸಿ. ರಕ್ಷಣಾ ಸಲಕರಣೆಗಳನ್ನು ಧರಿಸಿ.',
                 hero_chip:'ರೈತರಿಗಾಗಿ · ಯಾವಾಗಲೂ ಉಚಿತ',
                 hero_title1:'ಸಸ್ಯ ರೋಗವನ್ನು', hero_title2:'ತಕ್ಷಣ ಪತ್ತೆ ಮಾಡಿ',
                 hero_sub:'ನಾವು ಇದನ್ನು ರೈತರಿಗಾಗಿ ನಿರ್ಮಿಸಿದ್ದೇವೆ. ಈಗ AI ನಿಮ್ಮ ಕೈಯಲ್ಲಿದೆ. ಉಚಿತ. ಯಾವಾಗಲೂ.',
@@ -809,7 +859,10 @@
                 ig_float_label:'ಉಚಿತ AI ಗಾಗಿ follow ಮಾಡಿ 🌿'
             },
             bn: {
-                nav_home:'হোম', nav_ai:'AI ইঞ্জিন', nav_supp:'সাপ্লিমেন্ট', nav_dev:'ডেভেলপার',
+                nav_home:'হোম', nav_ai:'AI ইঞ্জিন', nav_supp:'সাপ্লিমেন্ট', nav_dev:'ডেভেলপার', nav_ask:'AI জিজ্ঞেস করুন', nav_scan:'গ্লোবাল স্ক্যান',
+                ask_eyebrow:'AI টেক্সট সার্চ', ask_title:'যেকোনো গাছ সম্পর্কে AI কে জিজ্ঞেস করুন 🤖', ask_sub:'যেকোনো গাছের রোগ বা চাষের প্রশ্ন টাইপ করুন — AI তাৎক্ষণিক উত্তর দেবে.', ask_btn:'জিজ্ঞেস করুন', ask_placeholder:'যেমন টমেটো ব্লাইট চিকিৎসা...', ask_loading:'AI বিশ্লেষণ করছে...', ask_another:'আরেকটি প্রশ্ন করুন', ask_scan_leaf:'পাতা স্ক্যান করুন', ask_farmer_lbl:'কৃষক পরামর্শ:', ask_tips_lbl:'দ্রুত টিপস', ask_organic_lbl:'জৈব চিকিৎসা', ask_chemical_lbl:'রাসায়নিক চিকিৎসা', ask_prevention_lbl:'প্রতিরোধ',
+                scan_badge:'🌍 গ্লোবাল প্লান্ট স্ক্যানার', scan_title:'যেকোনো গাছ স্ক্যান করুন 🌿', scan_sub:'বিশ্বের <strong>যেকোনো গাছের</strong> পাতা আপলোড করুন.', scan_choose:'পাতার ছবি বেছে নিন', scan_no_file:'কোনো ফাইল বাছা হয়নি', scan_analyse:'AI দিয়ে বিশ্লেষণ', scan_back:'AI ইঞ্জিনে ফিরুন', scan_global_note:'10,000+ গাছের রোগ — যেকোনো ফসল, যেকোনো দেশ.',
+                res_farmer_lbl:'কৃষক পরামর্শ:', res_organic:'জৈব চিকিৎসা', res_chemical:'রাসায়নিক চিকিৎসা', res_prevention:'প্রতিরোধ', res_symptoms:'লক্ষণ', res_chem_warn:'⚠️ লেবেলের মাত্রা মানুন। সুরক্ষা সরঞ্জাম পরুন।',
                 hero_chip:'কৃষকদের জন্য · সবসময় বিনামূল্যে',
                 hero_title1:'গাছের রোগ', hero_title2:'তাৎক্ষণিক শনাক্ত করুন',
                 hero_sub:'আমরা এটি কৃষকদের জন্য তৈরি করেছি। এখন AI আপনার হাতে। বিনামূল্যে। সবসময়।',
@@ -832,7 +885,10 @@
                 ig_float_label:'বিনামূল্যে AI এর জন্য follow করুন 🌿'
             },
             gu: {
-                nav_home:'હોમ', nav_ai:'AI એન્જિન', nav_supp:'સપ્લિમેન્ટ', nav_dev:'ડેવલપર',
+                nav_home:'હોમ', nav_ai:'AI એન્જિન', nav_supp:'સપ્લિમેન્ટ', nav_dev:'ડેવલપર', nav_ask:'AI ને પૂછો', nav_scan:'ગ્લોબલ સ્કેન',
+                ask_eyebrow:'AI ટેક્સ્ટ સર્ચ', ask_title:'કોઈ પણ છોડ વિશે AI ને પૂછો 🤖', ask_sub:'કોઈ પણ છોડ રોગ અથવા ખેતી પ્રશ્ન ટાઇપ કરો — AI તરત જ જવાબ આપે.', ask_btn:'પૂછો', ask_placeholder:'ઉ.દા. ટામેટા બ્લાઈટ ઉપચાર...', ask_loading:'AI વિશ્લેષણ કરી રહ્યો છે...', ask_another:'બીજો પ્રશ્ન પૂછો', ask_scan_leaf:'પાંદડું સ્કેન કરો', ask_farmer_lbl:'ખેડૂત સલાહ:', ask_tips_lbl:'ઝડપી ટિપ્સ', ask_organic_lbl:'જૈવિક ઉપાય', ask_chemical_lbl:'રાસાયણિક ઉપાય', ask_prevention_lbl:'નિવારણ',
+                scan_badge:'🌍 ગ્લોબલ પ્લાન્ટ સ્કેનર', scan_title:'કોઈ પણ છોડ સ્કેન કરો 🌿', scan_sub:'વિશ્વના <strong>કોઈ પણ છોડના</strong> પાંદડા અપલોડ કરો.', scan_choose:'પાંદડાનો ફોટો પસંદ કરો', scan_no_file:'કોઈ ફાઇલ પસંદ નથી', scan_analyse:'AI સાથે વિશ્લેષણ', scan_back:'AI એન્જિન પર પાછા', scan_global_note:'10,000+ છોડ રોગ — કોઈ પણ પાક, કોઈ પણ દેશ.',
+                res_farmer_lbl:'ખેડૂત સલાહ:', res_organic:'જૈવિક ઉપાય', res_chemical:'રાસાયણિક ઉપાય', res_prevention:'નિવારણ', res_symptoms:'લક્ષણો', res_chem_warn:'⚠️ લેબલ ડોઝ પાળો. સુરક્ષા ઉપકરણ પહેરો.',
                 hero_chip:'ખેડૂતો માટે · હંમેશા મફત',
                 hero_title1:'છોડના રોગ', hero_title2:'તરત ઓળખો',
                 hero_sub:'અમે આ ખેડૂતો માટે બનાવ્યું છે. હવે AI તમારા હાથમાં છે. મફત. હંમેશા.',
@@ -855,7 +911,10 @@
                 ig_float_label:'મફત AI માટે follow કરો 🌿'
             },
             pa: {
-                nav_home:'ਘਰ', nav_ai:'AI ਇੰਜਣ', nav_supp:'ਦਵਾਈਆਂ', nav_dev:'ਡਿਵੈਲਪਰ',
+                nav_home:'ਘਰ', nav_ai:'AI ਇੰਜਣ', nav_supp:'ਦਵਾਈਆਂ', nav_dev:'ਡਿਵੈਲਪਰ', nav_ask:'AI ਪੁੱਛੋ', nav_scan:'ਗਲੋਬਲ ਸਕੈਨ',
+                ask_eyebrow:'AI ਟੈਕਸਟ ਖੋਜ', ask_title:'ਕਿਸੇ ਵੀ ਪੌਦੇ ਬਾਰੇ AI ਨੂੰ ਪੁੱਛੋ 🤖', ask_sub:'ਕੋਈ ਵੀ ਪੌਦੇ ਦੀ ਬਿਮਾਰੀ ਜਾਂ ਖੇਤੀ ਸਵਾਲ ਟਾਈਪ ਕਰੋ — AI ਤੁਰੰਤ ਜਵਾਬ ਦੇਵੇਗਾ.', ask_btn:'ਪੁੱਛੋ', ask_placeholder:'ਜਿਵੇਂ ਟਮਾਟਰ ਝੁਲਸ ਇਲਾਜ...', ask_loading:'AI ਵਿਸ਼ਲੇਸ਼ਣ ਕਰ ਰਿਹਾ ਹੈ...', ask_another:'ਹੋਰ ਸਵਾਲ ਪੁੱਛੋ', ask_scan_leaf:'ਪੱਤਾ ਸਕੈਨ ਕਰੋ', ask_farmer_lbl:'ਕਿਸਾਨ ਸਲਾਹ:', ask_tips_lbl:'ਤੇਜ਼ ਸੁਝਾਅ', ask_organic_lbl:'ਜੈਵਿਕ ਇਲਾਜ', ask_chemical_lbl:'ਰਸਾਇਣਕ ਇਲਾਜ', ask_prevention_lbl:'ਰੋਕਥਾਮ',
+                scan_badge:'🌍 ਗਲੋਬਲ ਪਲਾਂਟ ਸਕੈਨਰ', scan_title:'ਕੋਈ ਵੀ ਪੌਦਾ ਸਕੈਨ ਕਰੋ 🌿', scan_sub:'ਦੁਨੀਆ ਦੇ <strong>ਕਿਸੇ ਵੀ ਪੌਦੇ</strong> ਦਾ ਪੱਤਾ ਅਪਲੋਡ ਕਰੋ.', scan_choose:'ਪੱਤੇ ਦੀ ਫੋਟੋ ਚੁਣੋ', scan_no_file:'ਕੋਈ ਫਾਈਲ ਨਹੀਂ ਚੁਣੀ', scan_analyse:'AI ਨਾਲ ਵਿਸ਼ਲੇਸ਼ਣ', scan_back:'AI ਇੰਜਣ ਤੇ ਵਾਪਸ', scan_global_note:'10,000+ ਪੌਦਿਆਂ ਦੀਆਂ ਬਿਮਾਰੀਆਂ — ਕੋਈ ਵੀ ਫਸਲ, ਕੋਈ ਵੀ ਦੇਸ਼.',
+                res_farmer_lbl:'ਕਿਸਾਨ ਸਲਾਹ:', res_organic:'ਜੈਵਿਕ ਇਲਾਜ', res_chemical:'ਰਸਾਇਣਕ ਇਲਾਜ', res_prevention:'ਰੋਕਥਾਮ', res_symptoms:'ਲੱਛਣ', res_chem_warn:'⚠️ ਲੇਬਲ ਖੁਰਾਕ ਦੀ ਪਾਲਣਾ ਕਰੋ। ਸੁਰੱਖਿਆ ਉਪਕਰਣ ਪਹਿਨੋ।',
                 hero_chip:'ਕਿਸਾਨਾਂ ਲਈ · ਹਮੇਸ਼ਾ ਮੁਫ਼ਤ',
                 hero_title1:'ਪੌਦਿਆਂ ਦੀ ਬਿਮਾਰੀ', hero_title2:'ਤੁਰੰਤ ਪਛਾਣੋ',
                 hero_sub:'ਅਸੀਂ ਇਹ ਕਿਸਾਨਾਂ ਲਈ ਬਣਾਇਆ ਹੈ। ਹੁਣ AI ਤੁਹਾਡੇ ਹੱਥ ਵਿੱਚ ਹੈ। ਮੁਫ਼ਤ। ਹਮੇਸ਼ਾ।',
@@ -878,7 +937,10 @@
                 ig_float_label:'ਮੁਫ਼ਤ AI ਲਈ follow ਕਰੋ 🌿'
             },
             or: {
-                nav_home:'ମୁଖ୍ୟ ପୃଷ୍ଠ', nav_ai:'AI ଇଞ୍ଜିନ', nav_supp:'ଔଷଧ', nav_dev:'ଡେଭଲପର',
+                nav_home:'ମୁଖ୍ୟ ପୃଷ୍ଠ', nav_ai:'AI ଇଞ୍ଜିନ', nav_supp:'ଔଷଧ', nav_dev:'ଡେଭଲପର', nav_ask:'AI ପଚାରନ୍ତୁ', nav_scan:'ଗ୍ଲୋବାଲ ସ୍କାନ',
+                ask_eyebrow:'AI ଟେକ୍ସଟ ସର୍ଚ', ask_title:'ଯେ କୌଣସି ଗଛ ବିଷୟରେ AI ଙ୍କୁ ପଚାରନ୍ତୁ 🤖', ask_sub:'ଯେ କୌଣସି ଗଛ ରୋଗ ବା କୃଷି ପ୍ରଶ୍ନ ଟାଇପ କରନ୍ତୁ — AI ତୁରନ୍ତ ଉତ୍ତର ଦେବ.', ask_btn:'ପଚାରନ୍ତୁ', ask_placeholder:'ଉ. ଟମାଟୋ ରୋଗ ଚିକିତ୍ସା...', ask_loading:'AI ବିଶ୍ଳେଷଣ କରୁଛି...', ask_another:'ଆଉ ଏକ ପ୍ରଶ୍ନ', ask_scan_leaf:'ପତ୍ର ସ୍କାନ', ask_farmer_lbl:'କୃଷକ ପରାମର୍ଶ:', ask_tips_lbl:'ଦ୍ରୁତ ଟିପ୍ସ', ask_organic_lbl:'ଜୈବ ଚିକିତ୍ସା', ask_chemical_lbl:'ରାସାୟନିକ ଚିକିତ୍ସା', ask_prevention_lbl:'ନିରାକରଣ',
+                scan_badge:'🌍 ଗ୍ଲୋବାଲ ପ୍ଲାଣ୍ଟ ସ୍କାନର', scan_title:'ଯେ କୌଣସି ଗଛ ସ୍କାନ କରନ୍ତୁ 🌿', scan_sub:'ବିଶ୍ୱର <strong>ଯେ କୌଣସି ଗଛର</strong> ପତ୍ର ଅପଲୋଡ କରନ୍ତୁ.', scan_choose:'ପତ୍ର ଫଟୋ ଚୟନ', scan_no_file:'କୌଣସି ଫାଇଲ ଚୟନ ହୋଇନାହିଁ', scan_analyse:'AI ସହ ବିଶ୍ଳେଷଣ', scan_back:'AI ଇଞ୍ଜିନ', scan_global_note:'10,000+ ଗଛ ରୋଗ — ଯେ କୌଣସି ଫସଲ, ଯେ କୌଣସି ଦେଶ.',
+                res_farmer_lbl:'କୃଷକ ପରାମର୍ଶ:', res_organic:'ଜୈବ ଚିକିତ୍ସା', res_chemical:'ରାସାୟନିକ ଚିକିତ୍ସା', res_prevention:'ନିରାକରଣ', res_symptoms:'ଲକ୍ଷଣ', res_chem_warn:'⚠️ ଲେବଲ ମାତ୍ରା ଅନୁସରଣ କରନ୍ତୁ। ସୁରକ୍ଷା ଉପକରଣ ପିନ୍ଧନ୍ତୁ।',
                 hero_chip:'କୃଷକଙ୍କ ପାଇଁ · ସର୍ବଦା ମାଗଣା',
                 hero_title1:'ଗଛ ରୋଗ', hero_title2:'ତୁରନ୍ତ ଚିହ୍ନଟ',
                 hero_sub:'ଆମେ ଏହାକୁ କୃଷକଙ୍କ ପାଇଁ ତିଆରି କଲୁ — ଯେଉଁମାନେ ଭୋରରୁ ଉଠନ୍ତି, ପ୍ରକୃତି ସହ ଲଢ଼ନ୍ତି ଏବଂ ଦୁନିଆକୁ ଖାଇବାକୁ ଦିଅନ୍ତି। ଏବେ AI ଆପଣଙ୍କ ହାତରେ। ମାଗଣା। ସର୍ବଦା।',
@@ -910,10 +972,22 @@
                 const key = el.getAttribute('data-t');
                 if (t[key] !== undefined) el.textContent = t[key];
             });
+            // Translate placeholders
+            document.querySelectorAll('[data-t-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-t-placeholder');
+                if (t[key] !== undefined) el.placeholder = t[key];
+            });
+            // Translate innerHTML (for keys with <strong> tags)
+            document.querySelectorAll('[data-t-html]').forEach(el => {
+                const key = el.getAttribute('data-t-html');
+                if (t[key] !== undefined) el.innerHTML = t[key];
+            });
             document.getElementById('currentLang').textContent = lang.toUpperCase();
             document.querySelectorAll('.lang-option').forEach(opt => {
                 opt.classList.toggle('active', opt.getAttribute('onclick').includes("'"+lang+"'"));
             });
+            // Update html lang attribute
+            document.documentElement.lang = lang;
         }
 
         function setLang(lang) {
