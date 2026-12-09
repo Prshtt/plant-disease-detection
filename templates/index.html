@@ -324,15 +324,15 @@
 
 </div>
 
-<!-- Gemini AI Text Search section -->
+<!-- AI Text Search section -->
 <div style="margin-top:2.5rem;" class="fade-up">
     <div class="section-eyebrow" style="text-align:center;">Ask Anything</div>
-    <h2 style="text-align:center;font-size:1.3rem;font-weight:800;color:var(--g1);letter-spacing:-.03em;margin-bottom:.5rem;">🤖 Gemini AI Plant Search</h2>
-    <p style="text-align:center;font-size:.85rem;color:var(--text-3);margin-bottom:1.25rem;">Don't have a photo? Type your plant disease question — Gemini answers instantly.</p>
+    <h2 style="text-align:center;font-size:1.3rem;font-weight:800;color:var(--g1);letter-spacing:-.03em;margin-bottom:.5rem;">🤖 AI Plant Search</h2>
+    <p style="text-align:center;font-size:.85rem;color:var(--text-3);margin-bottom:1.25rem;">Don't have a photo? Type your plant disease question — AI answers instantly.</p>
     <div style="max-width:600px;margin:0 auto;">
         <div style="display:flex;gap:.4rem;background:var(--surface);border:2px solid rgba(22,163,74,.2);border-radius:50rem;padding:.4rem .4rem .4rem 1.1rem;box-shadow:var(--shadow-lg);">
             <input type="text" id="ai-query" placeholder="e.g. tomato blight treatment, rice blast symptoms..." style="flex:1;border:none;background:transparent;font-size:.9rem;color:var(--text);outline:none;font-family:inherit;" autocomplete="off">
-            <button onclick="aiSearch()" style="background:linear-gradient(135deg,var(--g5),var(--g4));color:#fff;border:none;border-radius:50rem;padding:.7rem 1.25rem;font-weight:800;font-size:.85rem;cursor:pointer;white-space:nowrap;"><i class="bi bi-stars"></i> Ask Gemini</button>
+            <button onclick="aiSearch()" style="background:linear-gradient(135deg,var(--g5),var(--g4));color:#fff;border:none;border-radius:50rem;padding:.7rem 1.25rem;font-weight:800;font-size:.85rem;cursor:pointer;white-space:nowrap;"><i class="bi bi-stars"></i> Ask AI</button>
         </div>
         <div id="ai-search-result" style="display:none;margin-top:1rem;background:var(--surface);border-radius:var(--r-xl);box-shadow:var(--shadow-md);border:1px solid var(--border);padding:1.5rem;"></div>
         <div style="text-align:center;margin-top:.75rem;">
@@ -353,12 +353,12 @@ async function aiSearch() {
     if (!q) return;
     const box = document.getElementById('ai-search-result');
     box.style.display = 'block';
-    box.innerHTML = '<div style="text-align:center;padding:.75rem;"><div style="width:28px;height:28px;border:3px solid #bbf7d0;border-top-color:#16a34a;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto .6rem;"></div><span style="font-size:.83rem;color:#6b7280;">Gemini is thinking...</span></div>';
+    box.innerHTML = '<div style="text-align:center;padding:.75rem;"><div style="width:28px;height:28px;border:3px solid #bbf7d0;border-top-color:#16a34a;border-radius:50%;animation:spin .8s linear infinite;margin:0 auto .6rem;"></div><span style="font-size:.83rem;color:#6b7280;">AI is analyzing...</span></div>';
     try {
         const resp = await fetch('/api/ask', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({query: q})});
         const data = await resp.json();
         if (data.error) { box.innerHTML = `<p style="color:#991b1b;font-size:.88rem;">⚠️ ${data.error}</p>`; return; }
-        let html = `<span style="display:inline-flex;align-items:center;gap:.35rem;background:linear-gradient(135deg,#4285f4,#34a853);color:#fff;border-radius:50rem;padding:.22rem .7rem;font-size:.7rem;font-weight:800;margin-bottom:.7rem;">✦ Gemini AI</span>`;
+        let html = `<span style="display:inline-flex;align-items:center;gap:.35rem;background:linear-gradient(135deg,#4285f4,#34a853);color:#fff;border-radius:50rem;padding:.22rem .7rem;font-size:.7rem;font-weight:800;margin-bottom:.7rem;">✦ LeafScan AI</span>`;
         if (data.answer) html += `<p style="font-size:.88rem;color:#374151;line-height:1.75;margin-bottom:.85rem;">${data.answer}</p>`;
         if (data.farmer_advice) html += `<div style="background:#f0fdf4;border:1px solid rgba(22,163,74,.2);border-radius:.85rem;padding:.85rem;display:flex;gap:.5rem;margin-bottom:.7rem;"><span>👨‍🌾</span><p style="font-size:.82rem;color:#374151;line-height:1.6;margin:0;">${data.farmer_advice}</p></div>`;
         if (data.quick_tips && data.quick_tips.length) {

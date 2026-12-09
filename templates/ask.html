@@ -41,7 +41,7 @@
 <div class="ask-hero fade-up">
     <div class="section-eyebrow">AI Text Search</div>
     <h1 class="section-title">Ask AI About Any Plant 🤖</h1>
-    <p class="section-sub">Type any plant disease or farming question — Gemini AI answers instantly.</p>
+    <p class="section-sub">Type any plant disease or farming question — AI answers instantly.</p>
 </div>
 
 <!-- Search box -->
@@ -49,7 +49,7 @@
     <form method="POST" action="/ask" id="ask-form">
         <div class="search-box">
             <input type="text" name="query" id="query-input" placeholder="e.g. tomato blight treatment, rice blast disease, wheat rust..." value="{{ query }}" autocomplete="off" required>
-            <button type="submit" class="btn-ask"><i class="bi bi-stars me-1"></i> Ask Gemini</button>
+            <button type="submit" class="btn-ask"><i class="bi bi-stars me-1"></i> Ask AI</button>
         </div>
     </form>
     <div class="suggestions">
@@ -66,7 +66,7 @@
 
 <div class="loading" id="loading">
     <div class="spinner"></div>
-    <p style="color:var(--text-3);font-size:.9rem;">Gemini AI is thinking...</p>
+    <p style="color:var(--text-3);font-size:.9rem;">AI is analyzing...</p>
 </div>
 
 {% if error %}
@@ -75,7 +75,7 @@
 
 {% if result %}
 <div class="ai-answer-card fade-up">
-    <span class="ai-badge">✦ Powered by Gemini AI</span>
+    <span class="ai-badge">✦ Powered by LeafScan AI</span>
 
     {% set urg = result.get('urgency','') %}
     {% if urg %}

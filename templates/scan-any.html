@@ -50,7 +50,7 @@
 <div class="text-center mb-4 fade-up">
     <div class="global-badge">🌍 Global Plant Scanner</div>
     <h1 class="section-title">Scan Any Plant 🌿</h1>
-    <p class="section-sub">Upload a leaf from <strong>any plant worldwide</strong> — Gemini AI identifies disease, treatment, and full advice for farmers.</p>
+    <p class="section-sub">Upload a leaf from <strong>any plant worldwide</strong> — AI identifies disease, treatment, and full advice for farmers.</p>
 </div>
 
 {% if error %}
@@ -59,7 +59,7 @@
 
 {% if not api_configured %}
 <div class="error-box fade-up" style="background:#fef3c7;border-color:#fcd34d;color:#92400e;">
-    ⚙️ <strong>Setup needed:</strong> Add your <code>GEMINI_API_KEY</code> in Vercel → Project Settings → Environment Variables.
+    ⚙️ <strong>Setup needed:</strong> Add your <code>AI_API_KEY</code> in Vercel → Project Settings → Environment Variables.
     <br><br>Get a free key at <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color:#92400e;font-weight:700;">aistudio.google.com</a>
 </div>
 {% else %}
@@ -72,7 +72,7 @@
             <label class="btn-upload-label" for="img-input"><i class="bi bi-image"></i> Choose Leaf Photo</label>
             <span id="fname" style="font-size:.8rem;color:var(--text-3);">No file chosen</span>
             <img id="prev" src="#" style="display:none;max-width:200px;border-radius:var(--r-lg);margin:.5rem 0;">
-            <button type="submit" class="btn-submit"><i class="bi bi-send-fill me-2"></i> Analyse with Gemini AI</button>
+            <button type="submit" class="btn-submit"><i class="bi bi-send-fill me-2"></i> Analyse with AI</button>
         </div>
     </form>
 </div>
@@ -107,7 +107,7 @@ document.getElementById('img-input').addEventListener('change',function(){
     {% elif sev=='Severe' %}<span class="severity-badge sev-severe">🔴 {{ sev }}</span>
     {% elif sev=='Critical' %}<span class="severity-badge sev-critical">🆘 {{ sev }}</span>{% endif %}
     <span style="font-size:.8rem;color:var(--text-3);font-weight:600;">AI Confidence: <strong style="color:var(--g2)">{{ gemini.get('confidence','') }}</strong></span>
-    <span class="ai-badge">✦ Gemini Vision</span>
+    <span class="ai-badge">✦ LeafScan AI</span>
 </div>
 
 <!-- Farmer advice -->
