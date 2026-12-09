@@ -96,13 +96,25 @@ urgency: No Action Needed / Monitor Weekly / Within 1 Week / Act Immediately
 If image is not a plant leaf at all: set disease_name to "Not a plant image", is_healthy to true, confidence to Low"""
 
 
+_MIME_MAP = {
+    '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+    '.png': 'image/png',  '.webp': 'image/webp',
+    '.gif': 'image/gif',  '.heic': 'image/heic',
+    '.heif': 'image/heif',
+}
+_MAX_IMAGE_BYTES = 4 * 1024 * 1024  # 4 MB Gemini inline limit
+
 def gemini_vision(image_path):
     """Analyze a plant leaf image with Gemini Vision."""
     try:
         with open(image_path, 'rb') as f:
             img_bytes = f.read()
+
+        if len(img_bytes) > _MAX_IMAGE_BYTES:
+            return None, "Image is too large (max 4 MB). Please upload a smaller photo."
+
         ext  = os.path.splitext(image_path)[1].lower()
-        mime = 'image/png' if ext == '.png' else 'image/jpeg'
+        mime = _MIME_MAP.get(ext, 'image/jpeg')
 
         payload = {
             "contents": [{"parts": [
@@ -117,7 +129,13 @@ def gemini_vision(image_path):
         result = _parse_json(txt)
         if result:
             return result, None
-        return None, "Could not parse Gemini response. Please try again."
+        # Fallback: try returning raw text as a simple result
+        if txt:
+            return {"disease_name": "Analysis Complete", "farmer_advice": txt,
+                    "is_healthy": False, "severity": "Unknown", "confidence": "Low",
+                    "symptoms": [], "organic_treatment": [], "chemical_treatment": [],
+                    "prevention": [], "urgency": "Monitor Weekly"}, None
+        return None, "Could not parse AI response. Please try again with a clearer leaf photo."
     except Exception as ex:
         return None, str(ex)
 
