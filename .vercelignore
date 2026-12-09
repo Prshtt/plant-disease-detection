@@ -1,0 +1,23 @@
+# Exclude the heavy local-only app (has torch, 200MB model, etc.)
+Flask Deployed App/
+
+# Exclude uploaded images
+static/uploads/
+
+# Demo screenshots
+demo_images/
+
+# Git and IDE
+.git/
+.gitignore
+.idea/
+.vscode/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Docker and render configs (not needed for Vercel)
+Dockerfile
+render.yaml

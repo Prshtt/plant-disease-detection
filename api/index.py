@@ -1,6 +1,5 @@
 import os, sys, json, base64, csv
 from flask import Flask, render_template, request
-from PIL import Image
 import requests as http
 
 app = Flask(__name__,
