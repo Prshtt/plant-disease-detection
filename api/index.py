@@ -269,12 +269,19 @@ def ask():
 @app.route('/api/ask', methods=['POST'])
 def api_ask():
     """JSON API for inline AI search (used by home + AI engine pages)."""
-    query = request.json.get('query', '').strip()
-    if not query:
-        return jsonify({"error": "No query provided"}), 400
-    if not GEMINI_API_KEY:
-        return jsonify({"error": "API key not configured"}), 503
-    result, err = gemini_text(query)
-    if err:
-        return jsonify({"error": err}), 500
-    return jsonify(result)
+    try:
+        data = request.get_json(force=True, silent=True) or {}
+        query = data.get('query', '').strip()
+        if not query:
+            return jsonify({"error": "No query provided"}), 400
+        if not GEMINI_API_KEY:
+            return jsonify({"error": "AI service not configured. Please contact the administrator."}), 503
+        result, err = gemini_text(query)
+        if err:
+            return jsonify({"error": f"AI analysis failed: {err}"}), 500
+        if not result:
+            return jsonify({"error": "No response from AI. Please try again."}), 500
+        return jsonify(result)
+    except Exception as ex:
+        print(f"/api/ask error: {ex}", file=sys.stderr)
+        return jsonify({"error": str(ex)}), 500
